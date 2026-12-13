@@ -2571,7 +2571,7 @@ figure.highlight pre .javascript .function {
   opacity: 0.8;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
   filter: alpha(opacity=80);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   margin-bottom: 0.5rem;
 }
 .icat-author-content .icat-author-content-item .icat-author-content-item-title {
@@ -3087,7 +3087,7 @@ figure.highlight pre .javascript .function {
   opacity: 0.8;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
   filter: alpha(opacity=80);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 .icat-author-content .about-statistic #statistic div span:last-child {
   font-weight: 700;
@@ -3230,7 +3230,7 @@ figure.highlight pre .javascript .function {
   opacity: 0.8;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
   filter: alpha(opacity=80);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   line-height: 1;
   margin-bottom: 8px;
 }
