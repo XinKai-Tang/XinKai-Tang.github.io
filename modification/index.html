@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>魔改日记 | 倾珞珈蓝</title><meta name="author" content="Kevin Tang"><meta name="copyright" content="Kevin Tang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="1. config 1.1. inject  [root]&#x2F;_config.butterfly.yml   ADD reference of the customized css and js files  123456789101112131415161718192021inject:  head:    # - &lt;link rel&#x3D;&quot;stylesheet&quot; href&#x3D;">
+<meta property="og:type" content="website">
+<meta property="og:title" content="魔改日记">
+<meta property="og:url" content="https://xinkai-tang.github.io/modification/index.html">
+<meta property="og:site_name" content="倾珞珈蓝">
+<meta property="og:description" content="1. config 1.1. inject  [root]&#x2F;_config.butterfly.yml   ADD reference of the customized css and js files  123456789101112131415161718192021inject:  head:    # - &lt;link rel&#x3D;&quot;stylesheet&quot; href&#x3D;">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xinkai-tang.github.io/img/avatar.jpg">
+<meta property="article:published_time" content="2020-02-19T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T15:58:23.160Z">
+<meta property="article:author" content="Kevin Tang">
+<meta property="article:tag" content="计算机视觉, 深度学习, 强化学习, 前后端开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://xinkai-tang.github.io/img/avatar.jpg"><script type="application/ld+json"></script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://xinkai-tang.github.io/modification/index.html"><link rel="preconnect" href="//cdnjs.cloudflare.com"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":250,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdnjs.cloudflare.com/ajax/libs/egjs-infinitegrid/4.13.1/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '魔改日记',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/third-party/mystyle.css"><link rel="stylesheet" href="/css/third-party/aplayer.min.css"><link rel="stylesheet" href="/css/third-party/about.css"><!-- hexo injector head_end start --><link rel="stylesheet" href=/css/third-party/swiper.min.css><link rel="stylesheet" href=/css/third-party/swiper-style.css><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head><body><script>(function() {  
+  const waveDuration = 2500;  
+  let waveStartTime = sessionStorage.getItem('oceanWaveStartTime');  
+  if (!waveStartTime) {  
+    waveStartTime = Date.now();  
+    sessionStorage.setItem('oceanWaveStartTime', waveStartTime);  
+  }  
+  const elapsed = (Date.now() - parseInt(waveStartTime)) % waveDuration;  
+  document.documentElement.style.setProperty('--wave-offset', '-' + elapsed + 'ms');  
+})();
+</script><div id="loading-box"> <div class="loading-left-bg"> </div><div class="loading-right-bg"> </div><div class="ocean-wrapper"> <div class="ocean"> <div class="wave"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 198" width="1600" height="198"> <defs> <linearGradient id="wave-gradient-1" x1="50%" x2="50%" y1="-10.959%" y2="100%"> <stop stop-color="var(--wave-top)" stop-opacity=".25" offset="0%"> </stop><stop stop-color="var(--ocean-color)" offset="100%"> </stop></linearGradient></defs><path fill="url(#wave-gradient-1)" fill-rule="evenodd" d="M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z" transform="matrix(-1 0 0 1 1600 0)"> </path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 198" width="1600" height="198"> <path fill="url(#wave-gradient-1)" fill-rule="evenodd" d="M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z" transform="matrix(-1 0 0 1 1600 0)"> </path></svg></div><div class="wave"> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 198" width="1600" height="198"> <defs> <linearGradient id="wave-gradient-2" x1="50%" x2="50%" y1="-10.959%" y2="100%"> <stop stop-color="var(--wave-top)" stop-opacity=".25" offset="0%"> </stop><stop stop-color="var(--ocean-color)" offset="100%"> </stop></linearGradient></defs><path fill="url(#wave-gradient-2)" fill-rule="evenodd" d="M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z" transform="matrix(-1 0 0 1 1600 0)"> </path></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 198" width="1600" height="198"> <path fill="url(#wave-gradient-2)" fill-rule="evenodd" d="M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z" transform="matrix(-1 0 0 1 1600 0)"></path></svg></div></div></div></div><!--fullpage-loading.pug--><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      if ($loadingBox.classList.contains('loaded')) return
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    preloader.endLoading()
+  } else {
+    window.addEventListener('load', preloader.endLoading)
+    document.addEventListener('DOMContentLoaded', preloader.endLoading)
+    // Add timeout protection: force end after 7 seconds
+    setTimeout(preloader.endLoading, 7000)
+  }
+
+  if (true) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/404_friend.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-images"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-paper-plane"></i><span> 留言</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 更多</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/modification/"><i class="fa-fw fas fa-tools"></i><span> 魔改</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-id-card"></i><span> 关于</span></a></li></ul></div></div></div></div><div class="page type-modification" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/img/modification_img.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">倾珞珈蓝</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-images"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-paper-plane"></i><span> 留言</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 更多</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/modification/"><i class="fa-fw fas fa-tools"></i><span> 魔改</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-id-card"></i><span> 关于</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">魔改日记</h1></div></header><main class="layout hide-aside" id="content-inner"><div id="page"><div class="container" id="article-container"><h1>1. config</h1>
+<h2 id="1-1-inject">1.1. inject</h2>
+<ol>
+<li><code>[root]/_config.butterfly.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> reference of the customized css and js files</p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">inject:</span></span><br><span class="line">  <span class="attr">head:</span></span><br><span class="line">    <span class="comment"># - &lt;link rel=&quot;stylesheet&quot; href=&quot;/xxx.css&quot;&gt;</span></span><br><span class="line">    <span class="comment"># ******************* 自定义样式 *******************</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/css/third-party/mystyle.css&quot;&gt;</span></span><br><span class="line">    <span class="comment"># ******************* 音乐播放器 *******************</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/css/third-party/aplayer.min.css&quot;&gt;</span></span><br><span class="line">    <span class="comment"># ******************** 关于页面 ********************</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/css/third-party/about.css&quot;&gt;</span>   <span class="comment"># 打赏弹窗样式</span></span><br><span class="line">  <span class="attr">bottom:</span></span><br><span class="line">    <span class="comment"># - &lt;script src=&quot;xxxx&quot;&gt;&lt;/script&gt;</span></span><br><span class="line">    <span class="comment"># ******************** 用于评论 ********************</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;https://npm.elemecdn.com/leancloud-storage@3/dist/av-min.js&quot;&gt;&lt;/script&gt;</span></span><br><span class="line">    <span class="comment"># ******************* 音乐播放器 *******************</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/js/third-party/aplayer.min.js&quot;&gt;&lt;/script&gt;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/js/third-party/meting.min.js&quot;&gt;&lt;/script&gt;</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;div</span> <span class="string">class=&quot;aplayer</span> <span class="literal">no</span><span class="string">-destroy&quot;</span> <span class="string">data-id=&quot;8179752132&quot;</span> <span class="string">data-server=&quot;netease&quot;</span></span><br><span class="line">      <span class="string">data-type=&quot;playlist&quot;</span> <span class="string">data-fixed=&quot;true&quot;</span> <span class="string">data-autoplay=&quot;true&quot;</span> <span class="string">data-lrcType=&quot;-1&quot;&gt;&lt;/div&gt;</span></span><br><span class="line">    <span class="comment"># ******************** 关于页面 ********************</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">type=&quot;text/javascript&quot;</span> <span class="string">src</span> <span class="string">=&quot;/js/third-party/reward.js&quot;</span> <span class="string">&gt;&lt;/script&gt;</span>  <span class="comment"># 打赏充电JS</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;https://cdn.meuicat.com/gh/sweetalert2/sweetalert2@11.7.18/sweetalert2.all.min.js&quot;&gt;&lt;/script&gt;</span>   <span class="comment"># 打赏弹窗逻辑</span></span><br></pre></td></tr></table></figure>
+<h2 id="1-2-third-party-css">1.2. third-party css</h2>
+<ol>
+<li><code>[root]/themes/butterfly/source/css/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: css files</p>
+</blockquote>
+<ol start="2">
+<li><code>[root]/_config.butterfly.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> css reference into <code>inject.head</code></p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/css/third-party/xxx.css&quot;&gt;</span></span><br></pre></td></tr></table></figure>
+<h2 id="1-3-third-party-js">1.3. third-party js</h2>
+<ol>
+<li><code>[root]/themes/butterfly/source/js/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: js files</p>
+</blockquote>
+<ol start="2">
+<li><code>[root]/_config.butterfly.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>MODIFY</strong> <code>CDN.option.xxx_js = /js/third-party/xxx.js</code></p>
+</blockquote>
+<h2 id="1-4-CDN">1.4. CDN</h2>
+<ol>
+<li><code>[root]/_config.butterfly.yml</code> (updated at 2026/12/13)</li>
+</ol>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">CDN:</span></span><br><span class="line">  <span class="comment"># The CDN provider for internal and third-party scripts</span></span><br><span class="line">  <span class="comment"># Options for both: local/jsdelivr/unpkg/cdnjs/custom</span></span><br><span class="line">  <span class="attr">internal_provider:</span> <span class="string">local</span></span><br><span class="line">  <span class="attr">third_party_provider:</span> <span class="string">cdnjs</span> <span class="comment"># jsdelivr</span></span><br><span class="line"></span><br><span class="line">  <span class="comment"># Add version number to url, true or false</span></span><br><span class="line">  <span class="attr">version:</span> <span class="literal">true</span></span><br><span class="line"></span><br><span class="line">  <span class="comment"># Custom format</span></span><br><span class="line">  <span class="comment"># For example: https://cdn.staticfile.org/$&#123;cdnjs_name&#125;/$&#123;version&#125;/$&#123;min_cdnjs_file&#125;</span></span><br><span class="line">  <span class="attr">custom_format:</span> <span class="string">https://npm.elemecdn.com/$&#123;name&#125;@latest/$&#123;file&#125;</span></span><br><span class="line"></span><br><span class="line">  <span class="attr">option:</span></span><br><span class="line">    <span class="attr">countup_js:</span> <span class="string">/js/third-party/countup.js</span></span><br></pre></td></tr></table></figure>
+<hr>
+<h1>2. widgets</h1>
+<h2 id="2-1-hexo-tag-aplayer">2.1. hexo-tag-aplayer</h2>
+<ol>
+<li><strong>INSTALL</strong> <code>hexo-tag-aplayer</code></li>
+</ol>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm i hexo-tag-aplayer --save</span><br></pre></td></tr></table></figure>
+<ol>
+<li><code>[root]/_config.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>:</p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">aplayer:</span></span><br><span class="line">  <span class="attr">meting:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">asset_inject:</span> <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<ol>
+<li><code>[root]/themes/butterfly/source/js/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>aplayer.min.js</code> (<a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js">JsDelivr</a>)</p>
+</blockquote>
+<blockquote>
+<p><strong>CREATE</strong>: <code>meting.min.js</code> (<a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/npm/meting@2.0.1/dist/Meting.min.js">JsDelivr</a>)</p>
+</blockquote>
+<ol start="3">
+<li><code>[root]/themes/butterfly/source/css/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: <code>aplayer.min.css</code> (<a target="_blank" rel="noopener" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css">JsDelivr</a>)</p>
+</blockquote>
+<ol start="4">
+<li><code>[root]/themes/butterfly/source/js/third-party/meting.min.js</code></li>
+</ol>
+<blockquote>
+<p><strong>MODIFY</strong> meting api: <code>https://api.injahow.cn/meting/?</code></p>
+</blockquote>
+<ol start="5">
+<li><code>[root]/_config.butterfly.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> css reference into <code>inject.head</code>:</p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/css/third-party/aplayer.min.css&quot;&gt;</span></span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>ADD</strong> js reference into <code>inject.bottom</code>:</p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/js/third-party/aplayer.min.js&quot;&gt;&lt;/script&gt;</span></span><br><span class="line"><span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;/js/third-party/meting.min.js&quot;&gt;&lt;/script&gt;</span></span><br><span class="line"><span class="bullet">-</span> <span class="string">&lt;div</span> <span class="string">class=&quot;aplayer</span> <span class="literal">no</span><span class="string">-destroy&quot;</span> <span class="string">data-id=&quot;8179752132&quot;</span> <span class="string">data-server=&quot;netease&quot;</span></span><br><span class="line">  <span class="string">data-type=&quot;playlist&quot;</span> <span class="string">data-fixed=&quot;true&quot;</span> <span class="string">data-autoplay=&quot;true&quot;</span> <span class="string">data-lrcType=&quot;-1&quot;&gt;&lt;/div&gt;</span></span><br></pre></td></tr></table></figure>
+<h2 id="2-2-hexo-swiper-bar">2.2. hexo-swiper-bar</h2>
+<ol start="0">
+<li><strong>INSTALL</strong> <code>hexo-swiper-bar</code> <a target="_blank" rel="noopener" href="https://zfe.space/post/hexo-swiper.html">🔗</a></li>
+</ol>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm i hexo-swiper-bar --save</span><br></pre></td></tr></table></figure>
+<ol>
+<li><code>[root]/_config.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> as follows:</p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">swiper:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">priority:</span> <span class="number">2</span>     <span class="comment"># 数字越大，越靠前摆放</span></span><br><span class="line">  <span class="attr">enable_page:</span> <span class="string">/</span>  <span class="comment"># 插件的路由地址，/代表首页</span></span><br><span class="line">  <span class="attr">layout:</span></span><br><span class="line">    <span class="attr">type:</span> <span class="string">id</span></span><br><span class="line">    <span class="attr">name:</span> <span class="string">recent-posts</span></span><br><span class="line">    <span class="attr">index:</span> <span class="number">0</span></span><br><span class="line">  <span class="attr">temple_html:</span> <span class="string">&#x27;&lt;div class=&quot;recent-post-item&quot; style=&quot;height: auto;width: 100%&quot;&gt;&lt;div class=&quot;blog-slider swiper-container-fade swiper-container-horizontal&quot; id=&quot;swiper_container&quot;&gt;$&#123;temple_html_item&#125;&lt;/div&gt;&lt;/div&gt;&#x27;</span></span><br><span class="line">  <span class="attr">plus_style:</span> <span class="string">&quot;&quot;</span></span><br><span class="line">  <span class="comment"># 自定义添加参数（需修改源代码）</span></span><br><span class="line">  <span class="attr">swiper_js:</span> <span class="string">/js/third-party/swiper.min.js</span></span><br><span class="line">  <span class="attr">swiper_css:</span> <span class="string">/css/third-party/swiper.min.css</span></span><br><span class="line">  <span class="attr">custom_js:</span> <span class="string">/js/third-party/swiper-index.js</span></span><br><span class="line">  <span class="attr">custom_css:</span> <span class="string">/css/third-party/swiper-style.css</span></span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li><code>[root]/themes/butterfly/source/js/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>swiper.min.js</code> (<a target="_blank" rel="noopener" href="https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Swiper/4.1.6/js/swiper.min.js">SUSTech</a>)</p>
+</blockquote>
+<blockquote>
+<p><strong>CREATE</strong>: <code>swiper-index.js</code> (<a target="_blank" rel="noopener" href="https://blog.uuanqin.top/js/swiperindex.js">uuanqin</a>)</p>
+</blockquote>
+<ol start="3">
+<li><code>[root]/themes/butterfly/source/css/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: <code>swiper.min.css</code> (<a target="_blank" rel="noopener" href="https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Swiper/4.1.6/css/swiper.min.css">SUSTech</a>)</p>
+</blockquote>
+<blockquote>
+<p><strong>ADD</strong>: <code>swiper-style.min.css</code> (<a target="_blank" rel="noopener" href="https://blog.uuanqin.top/css/public/swiperstyle.css">uuanqin</a>)</p>
+</blockquote>
+<ol start="4">
+<li><code>[root]/node_modules/hexo-swiper-bar/index.js</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: line 49-75</p>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> urlFor = <span class="built_in">require</span>(<span class="string">&#x27;hexo-util&#x27;</span>).<span class="property">url_for</span>.<span class="title function_">bind</span>(hexo);</span><br><span class="line"><span class="keyword">var</span> swiper_js = hexo.<span class="property">config</span>.<span class="property">swiper</span>.<span class="property">swiper_js</span>;</span><br><span class="line"><span class="keyword">var</span> custom_js = hexo.<span class="property">config</span>.<span class="property">swiper</span>.<span class="property">custom_js</span>;</span><br><span class="line"><span class="keyword">var</span> swiper_css = hexo.<span class="property">config</span>.<span class="property">swiper</span>.<span class="property">swiper_css</span>;</span><br><span class="line"><span class="keyword">var</span> custom_css = hexo.<span class="property">config</span>.<span class="property">swiper</span>.<span class="property">custom_css</span>;</span><br><span class="line">swiper_js = swiper_js ? <span class="title function_">urlFor</span>(swiper_js) : <span class="string">&quot;https://cdn.jsdelivr.net/gh/Zfour/Butterfly-swiper/swiper/swiper.min.js&quot;</span>;</span><br><span class="line">custom_js = custom_js ? <span class="title function_">urlFor</span>(custom_js) : <span class="string">&quot;https://cdn.jsdelivr.net/gh/Zfour/Butterfly-swiper@0.18/swiper/swiperindex.js&quot;</span>;</span><br><span class="line">swiper_css = swiper_css ? <span class="title function_">urlFor</span>(swiper_css) : <span class="string">&quot;https://cdn.jsdelivr.net/gh/Zfour/Butterfly-swiper/swiper/swiper.min.css&quot;</span>;</span><br><span class="line">custom_css = custom_css ? <span class="title function_">urlFor</span>(custom_css) : <span class="string">&quot;https://cdn.jsdelivr.net/gh/Zfour/Butterfly-swiper/swiper/swiperstyle.css&quot;</span>;</span><br><span class="line"><span class="keyword">var</span> script_text = <span class="string">`</span></span><br><span class="line"><span class="string">    &lt;script data-pjax&gt;</span></span><br><span class="line"><span class="string">      if(<span class="subst">$&#123;get_layout&#125;</span> &amp;&amp; location.pathname ==&#x27;<span class="subst">$&#123;hexo.config.swiper.enable_page&#125;</span>&#x27;)&#123;</span></span><br><span class="line"><span class="string">        var parent = <span class="subst">$&#123;get_layout&#125;</span>;</span></span><br><span class="line"><span class="string">        var child = &#x27;<span class="subst">$&#123;temple_html&#125;</span>&#x27;;</span></span><br><span class="line"><span class="string">        console.log(&#x27;Kevin Tang：已挂载Hexo-Swiper&#x27;);</span></span><br><span class="line"><span class="string">        parent.insertAdjacentHTML(&quot;afterbegin&quot;,child)</span></span><br><span class="line"><span class="string">      &#125;</span></span><br><span class="line"><span class="string">    &lt;/script&gt;</span></span><br><span class="line"><span class="string">    &lt;script data-pjax src=<span class="subst">$&#123;swiper_js&#125;</span>&gt;&lt;/script&gt;</span></span><br><span class="line"><span class="string">    &lt;script data-pjax src=<span class="subst">$&#123;custom_js&#125;</span>&gt;&lt;/script&gt;</span></span><br><span class="line"><span class="string">    &lt;style&gt;<span class="subst">$&#123;hexo.config.swiper.plus_style&#125;</span>&lt;/style&gt;</span></span><br><span class="line"><span class="string">`</span>;</span><br><span class="line"><span class="keyword">var</span> style_text = <span class="string">`&lt;link rel=&quot;stylesheet&quot; href=<span class="subst">$&#123;swiper_css&#125;</span>&gt;&lt;link rel=&quot;stylesheet&quot; href=<span class="subst">$&#123;custom_css&#125;</span>&gt;`</span>;</span><br><span class="line">hexo.<span class="property">extend</span>.<span class="property">injector</span>.<span class="title function_">register</span>(<span class="string">&#x27;head_end&#x27;</span>, style_text, <span class="string">&quot;default&quot;</span>);</span><br><span class="line">hexo.<span class="property">extend</span>.<span class="property">injector</span>.<span class="title function_">register</span>(<span class="string">&#x27;body_end&#x27;</span>, script_text, <span class="string">&quot;default&quot;</span>);</span><br></pre></td></tr></table></figure>
+<h2 id="2-3-hexo-magnet">2.3. hexo-magnet</h2>
+<ol start="0">
+<li><strong>INSTALL</strong> <code>hexo-magnet</code> <a target="_blank" rel="noopener" href="https://github.com/Zfour/hexo-magnet">🔗</a></li>
+</ol>
+<figure class="highlight cmd"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm i hexo-magnet --save</span><br></pre></td></tr></table></figure>
+<ol>
+<li><code>[root]/_config.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> as follows:</p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">magnet:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">priority:</span> <span class="number">1</span>       <span class="comment"># 数字越大，越靠前摆放</span></span><br><span class="line">  <span class="attr">enable_page:</span> <span class="string">/</span>    <span class="comment"># 插件的路由地址，/代表首页</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">categories</span>  <span class="comment"># categories / tags</span></span><br><span class="line">  <span class="attr">devide:</span> <span class="number">3</span></span><br><span class="line">  <span class="attr">display:</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">计算机视觉笔记</span></span><br><span class="line">      <span class="attr">display_name:</span> <span class="string">计算机视觉</span></span><br><span class="line">      <span class="attr">icon:</span> <span class="string">🖼️</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">强化学习笔记</span></span><br><span class="line">      <span class="attr">display_name:</span> <span class="string">强化学习</span></span><br><span class="line">      <span class="attr">icon:</span> <span class="string">🎮</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">机器学习笔记</span></span><br><span class="line">      <span class="attr">display_name:</span> <span class="string">机器学习</span></span><br><span class="line">      <span class="attr">icon:</span> <span class="string">🤖</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">程序设计笔记</span></span><br><span class="line">      <span class="attr">display_name:</span> <span class="string">编程笔记</span></span><br><span class="line">      <span class="attr">icon:</span> <span class="string">💻</span></span><br><span class="line">    <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">其他学习随笔</span></span><br><span class="line">      <span class="attr">display_name:</span> <span class="string">学习随笔</span></span><br><span class="line">      <span class="attr">icon:</span> <span class="string">🤔</span></span><br><span class="line">  <span class="attr">color_setting:</span></span><br><span class="line">    <span class="attr">text_color:</span> <span class="string">black</span></span><br><span class="line">    <span class="attr">text_hover_color:</span> <span class="string">white</span></span><br><span class="line">    <span class="attr">background_color:</span> <span class="string">&quot;#f2f2f2&quot;</span></span><br><span class="line">    <span class="attr">background_hover_color:</span> <span class="string">&quot;#b30070&quot;</span></span><br><span class="line">  <span class="attr">layout:</span></span><br><span class="line">    <span class="attr">type:</span> <span class="string">id</span></span><br><span class="line">    <span class="attr">name:</span> <span class="string">recent-posts</span></span><br><span class="line">    <span class="attr">index:</span> <span class="number">0</span></span><br><span class="line">  <span class="attr">temple_html:</span> <span class="string">&#x27;&lt;div class=&quot;recent-post-item&quot; style=&quot;width:100%; height: auto&quot;&gt;&lt;div id=&quot;catalog_magnet&quot;&gt;$&#123;temple_html_item&#125;&lt;/div&gt;&lt;/div&gt;&#x27;</span></span><br><span class="line">  <span class="comment"># 补充样式表（黑夜模式）</span></span><br><span class="line">  <span class="attr">plus_style:</span> <span class="string">&quot;.magnet_link_context&#123;font-size: 1.15rem;&#125; [data-theme=&#x27;dark&#x27;] .magnet_item&#123;background: #414141;&#125; [data-theme=&#x27;dark&#x27;] .magnet_link&#123;color: white;&#125;&quot;</span></span><br></pre></td></tr></table></figure>
+<hr>
+<h1>3. layout</h1>
+<h2 id="3-1-loading">3.1. loading</h2>
+<ol>
+<li><code>[root]/_config.butterfly.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>MODIFY</strong>: <code>preloader.source</code></p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Loading Animation</span></span><br><span class="line"><span class="attr">preloader:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="comment"># source</span></span><br><span class="line">  <span class="comment"># 1. fullpage-loading</span></span><br><span class="line">  <span class="comment"># 2. pace (progress bar)</span></span><br><span class="line">  <span class="comment"># 3. fullpage-loading &amp; pace (progress bar)</span></span><br><span class="line">  <span class="comment"># 4. wave-loading</span></span><br><span class="line">  <span class="attr">source:</span> <span class="number">4</span></span><br><span class="line">  <span class="comment"># pace theme (see https://codebyzach.github.io/pace/)</span></span><br><span class="line">  <span class="attr">pace_css_url:</span> <span class="string">/css/third-party/mystyle.css</span></span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li><code>[root]/themes/butterfly/layout/includes/loading/index.pug</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: ELSE IF</p>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> theme.<span class="property">preloader</span>.<span class="property">enable</span></span><br><span class="line">  <span class="keyword">if</span> theme.<span class="property">preloader</span>.<span class="property">source</span> === <span class="number">1</span></span><br><span class="line">    include ./fullpage-loading.<span class="property">pug</span></span><br><span class="line">  <span class="keyword">else</span> <span class="keyword">if</span> theme.<span class="property">preloader</span>.<span class="property">source</span> === <span class="number">2</span></span><br><span class="line">    include ./pace.<span class="property">pug</span></span><br><span class="line">  <span class="keyword">else</span> <span class="keyword">if</span> theme.<span class="property">preloader</span>.<span class="property">source</span> === <span class="number">3</span></span><br><span class="line">    include ./fullpage-loading.<span class="property">pug</span></span><br><span class="line">    include ./pace.<span class="property">pug</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    include ./wave-loading.<span class="property">pug</span></span><br></pre></td></tr></table></figure>
+<ol start="3">
+<li><code>[root]/themes/butterfly/source/css/_layout/loading.styl</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: ELSE IF</p>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> hexo-<span class="title function_">config</span>(<span class="string">&#x27;preloader.enable&#x27;</span>)</span><br><span class="line">  <span class="keyword">if</span> hexo-<span class="title function_">config</span>(<span class="string">&#x27;preloader.source&#x27;</span>) &lt;= <span class="number">3</span></span><br><span class="line">    @<span class="keyword">import</span> <span class="string">&#x27;./loading/fullpage-loading&#x27;</span></span><br><span class="line">  <span class="keyword">else</span></span><br><span class="line">    @<span class="keyword">import</span> <span class="string">&#x27;./loading/wave-loading&#x27;</span></span><br></pre></td></tr></table></figure>
+<h3 id="1-fullpage-pace">(1) fullpage &amp; pace</h3>
+<ol>
+<li><code>[root]/themes/butterfly/layout/includes/loading/fullpage-loading.pug</code></li>
+</ol>
+<blockquote>
+<p>REPLACED: line 1-4</p>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">#loading-<span class="title function_">box</span>(onclick=<span class="string">&#x27;document.getElementById(&quot;loading-box&quot;).classList.add(&quot;loaded&quot;)&#x27;</span>)</span><br><span class="line">  .<span class="property">loading</span>-bg</span><br><span class="line">    div.<span class="property">loading</span>-img</span><br><span class="line">    .<span class="property">loading</span>-image-dot</span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li><code>[root]/themes/butterfly/source/css/_layout/loading/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>fullpage-loading.styl</code></p>
+</blockquote>
+<blockquote>
+<p>COPY FROM the original <code>[root]/themes/butterfly/source/css/_layout/loading.styl</code>(line 2-45)</p>
+</blockquote>
+<ol start="3">
+<li><code>[root]/themes/butterfly/source/css/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>mystyle.css</code></p>
+</blockquote>
+<h3 id="2-wave-🔗">(2) wave <a target="_blank" rel="noopener" href="https://blog.uuanqin.top/p/85371005/">🔗</a></h3>
+<ol>
+<li><code>[root]/themes/butterfly/layout/includes/loading/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>wave-loading.pug</code></p>
+</blockquote>
+<ol start="2">
+<li><code>[root]/themes/butterfly/source/css/_layout/loading/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>wave-loading.styl</code></p>
+</blockquote>
+<h2 id="3-2-header">3.2. header</h2>
+<h3 id="1-wave-🔗">(1) wave <a target="_blank" rel="noopener" href="https://meuicat.com/posts/edc13bd6.html#%E6%96%87%E7%AB%A0%E9%A1%B6%E9%83%A8%E6%B3%A2%E6%B5%AA">🔗</a></h3>
+<ol>
+<li><code>[root]/themes/butterfly/layout/includes/header/index.pug</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: line 34-44 (after <code>if globalPageType === 'post'</code>)</p>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">section.<span class="property">main</span>-hero-waves-area.<span class="property">waves</span>-area</span><br><span class="line">  svg.<span class="property">waves</span>-<span class="title function_">svg</span>(xmlns=<span class="string">&#x27;http://www.w3.org/2000/svg&#x27;</span>, xlink=<span class="string">&#x27;http://www.w3.org/1999/xlink&#x27;</span>, viewBox=<span class="string">&#x27;0 24 150 28&#x27;</span>, preserveAspectRatio=<span class="string">&#x27;none&#x27;</span>, shape-rendering=<span class="string">&#x27;auto&#x27;</span>)</span><br><span class="line">    defs</span><br><span class="line">      path#gentle-<span class="title function_">wave</span>(d=<span class="string">&#x27;M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z&#x27;</span>)</span><br><span class="line">    g.<span class="property">parallax</span></span><br><span class="line">      <span class="title function_">use</span>(href=<span class="string">&#x27;#gentle-wave&#x27;</span>, x=<span class="string">&#x27;48&#x27;</span>, y=<span class="string">&#x27;0&#x27;</span>)</span><br><span class="line">      <span class="title function_">use</span>(href=<span class="string">&#x27;#gentle-wave&#x27;</span>, x=<span class="string">&#x27;48&#x27;</span>, y=<span class="string">&#x27;3&#x27;</span>)</span><br><span class="line">      <span class="title function_">use</span>(href=<span class="string">&#x27;#gentle-wave&#x27;</span>, x=<span class="string">&#x27;48&#x27;</span>, y=<span class="string">&#x27;5&#x27;</span>)</span><br><span class="line">      <span class="title function_">use</span>(href=<span class="string">&#x27;#gentle-wave&#x27;</span>, x=<span class="string">&#x27;48&#x27;</span>, y=<span class="string">&#x27;7&#x27;</span>)</span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li><code>[root]/themes/butterfly/source/css/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>mystyle.css</code></p>
+</blockquote>
+<hr>
+<h1>4. page</h1>
+<h2 id="4-1-about-🔗">4.1. about <a target="_blank" rel="noopener" href="https://meuicat.com/posts/319c2ac7.html">🔗</a></h2>
+<ol>
+<li><code>[root]/themes/butterfly/layout/page.pug</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong>: line 30-31</p>
+</blockquote>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">when <span class="string">&#x27;about&#x27;</span></span><br><span class="line">  include includes/page/about.<span class="property">pug</span></span><br></pre></td></tr></table></figure>
+<ol start="2">
+<li><code>[root]/source/_data/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>creativity.yml</code> and <code>reward.yml</code></p>
+</blockquote>
+<ol start="3">
+<li><code>[root]/themes/butterfly/source/css/_page/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>about.styl</code></p>
+</blockquote>
+<ol start="4">
+<li><code>[root]/themes/butterfly/source/css/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>about.css</code></p>
+</blockquote>
+<blockquote>
+<p><strong>ADD</strong> the iCat stylesheet into <code>about.css</code></p>
+</blockquote>
+<ol start="5">
+<li><code>[root]/themes/butterfly/source/js/third-party/</code></li>
+</ol>
+<blockquote>
+<p><strong>CREATE</strong>: <code>sweetalert2.all.min.js</code> (<a target="_blank" rel="noopener" href="https://cdn1.tianli0.top/npm/sweetalert2@11.6.16/dist/sweetalert2.all.min.js">tianli0</a>)</p>
+</blockquote>
+<blockquote>
+<p><strong>CREATE</strong>: <code>reward.js</code> and <code>countup.js</code></p>
+</blockquote>
+<ol start="6">
+<li><code>[root]/_config.butterfly.yml</code></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> css reference into <code>inject.head</code></p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="string">&lt;link</span> <span class="string">rel=&quot;stylesheet&quot;</span> <span class="string">href=&quot;/css/third-party/about.css&quot;&gt;</span>   <span class="comment"># 打赏弹窗样式</span></span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>ADD</strong> js reference into <code>inject.bottom</code></p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">type=&quot;text/javascript&quot;</span> <span class="string">src</span> <span class="string">=&quot;/js/third-party/reward.js&quot;</span> <span class="string">&gt;&lt;/script&gt;</span>  <span class="comment"># 打赏充电JS</span></span><br><span class="line"><span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;https://cdn.meuicat.com/gh/sweetalert2/sweetalert2@11.7.18/sweetalert2.all.min.js&quot;&gt;&lt;/script&gt;</span> </span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>ADD</strong> into <code>CDN.option</code></p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">countup_js:</span> <span class="string">/js/third-party/countup.js</span></span><br></pre></td></tr></table></figure>
+<ol start="7">
+<li>51la visitor counter <a target="_blank" rel="noopener" href="https://v6.51.la/">🔗</a></li>
+</ol>
+<blockquote>
+<p><strong>ADD</strong> js reference into <code>inject.bottom</code></p>
+</blockquote>
+<figure class="highlight yml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">charset=&quot;UTF-8&quot;</span> <span class="string">id=&quot;LA_COLLECT&quot;</span> <span class="string">src=&quot;//sdk.51.la/js-sdk-pro.min.js&quot;&gt;&lt;/script&gt;</span> <span class="comment"># 51统计样式</span></span><br><span class="line"><span class="bullet">-</span> <span class="string">&lt;script&gt;</span> <span class="string">LA.init(&#123;id:&quot;#</span> <span class="string">自己的id&quot;,ck:&quot;#</span> <span class="string">自己的ck&quot;&#125;)&lt;/script&gt;</span> <span class="comment"># 51统计 - id &amp; ck</span></span><br><span class="line"><span class="bullet">-</span> <span class="string">&lt;script</span> <span class="string">src=&quot;https://sdk.51.la/perf/js-sdk-perf.min.js&quot;</span> <span class="string">crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;</span> <span class="comment"># 灵雀监控样式</span></span><br><span class="line"><span class="bullet">-</span> <span class="string">&lt;script&gt;new</span> <span class="string">LingQue.Monitor().init(&#123;id:&quot;#</span> <span class="string">自己的id&quot;,sendSuspicious:true&#125;);&lt;/script&gt;</span> <span class="comment"># 灵雀监控 - id</span></span><br></pre></td></tr></table></figure>
+<hr>
+<p><img src="https://origin.picgo.net/2026/11/22/KevinTang-blue1c85168baefdb0b0.png" alt="Kevin Tang"></p>
+<p style="text-align: center;">( Last Updated at 2026/12/13 )</p>
+</div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By Kevin Tang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="chat-btn" type="button" title="聊天" style="display:none"><i class="fas fa-message"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><div class="js-pjax"></div><script src="https://npm.elemecdn.com/leancloud-storage@3/dist/av-min.js"></script><script src="/js/third-party/aplayer.min.js"></script><script src="/js/third-party/meting.min.js"></script><div class="aplayer no-destroy" data-id="8179752132" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="true" data-lrcType="-1"></div><script type="text/javascript" src ="/js/third-party/reward.js" ></script><script src="https://cdn.meuicat.com/gh/sweetalert2/sweetalert2@11.7.18/sweetalert2.all.min.js"></script><canvas class="fireworks" mobile="false"></canvas><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/canvas-fluttering-ribbon.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/activate-power-mode.min.js"></script><script>POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = true;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/click-show-text.min.js" data-mobile="true" data-text="坚持真理,坚守理想,践行初心,担当使命,不怕牺牲,英勇斗争,对党忠诚,不负人民" data-fontsize="16px" data-random="false" async="async"></script><script>(() => {
+  window.$crisp = ['safe', true]
+  window.CRISP_WEBSITE_ID = "ab72e8bd-a14d-4cbf-bf7d-ee26976f2477"
+
+  btf.getScript('https://client.crisp.chat/l.js').then(() => {
+    const isChatBtn = true
+    const isChatHideShow = false
+
+    if (isChatBtn) {
+      const open = () => {
+        $crisp.push(["do", "chat:show"])
+        $crisp.push(["do", "chat:open"])
+      }
+
+      const close = () => $crisp.push(["do", "chat:hide"])
+
+      close()
+
+      $crisp.push(["on", "chat:closed", close])
+
+      window.chatBtnFn = () => $crisp.is("chat:visible") ? close() : open()
+
+      const chatBtn = document.getElementById('chat-btn')
+      if (chatBtn) chatBtn.style.display = 'block'
+    } else if (isChatHideShow) {
+      window.chatBtn = {
+        hide: () => $crisp.push(["do", "chat:hide"]),
+        show: () => $crisp.push(["do", "chat:show"])
+      }
+    }
+  })
+})()</script><script src="https://cdnjs.cloudflare.com/ajax/libs/pjax/0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div><!-- hexo injector body_end start --> <script data-pjax>if(document.getElementById('recent-posts') && (location.pathname ==='/'|| '/' ==='all')){
+    var parent = document.getElementById('recent-posts');
+    var child = '<div class="recent-post-item" style="width:100%; height: auto"><div id="catalog_magnet"><div class="magnet_item"><a class="magnet_link" href="https://xinkai-tang.github.io/categories/计算机视觉笔记/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">🖼️ 计算机视觉 (7)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://xinkai-tang.github.io/categories/强化学习笔记/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">🎮 强化学习 (4)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://xinkai-tang.github.io/categories/机器学习笔记/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">🤖 机器学习 (4)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://xinkai-tang.github.io/categories/程序设计笔记/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">💻 编程笔记 (2)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item"><a class="magnet_link" href="https://xinkai-tang.github.io/categories/其他学习随笔/"><div class="magnet_link_context" style=""><span style="font-weight:500;flex:1">🤔 学习随笔 (2)</span><span style="padding:0px 4px;border-radius: 8px;"><i class="fas fa-arrow-circle-right"></i></span></div></a></div><div class="magnet_item" style="visibility: hidden"></div><a class="magnet_link_more"  href="https://xinkai-tang.github.io/categories" style="flex:1;text-align: center;margin-bottom: 10px;">查看更多...</a></div></div>';
+    console.log('Kevin Tang：已挂载Hexo-Magnet')
+    parent.insertAdjacentHTML("afterbegin",child)}
+     </script><style>#catalog_magnet{flex-wrap: wrap;display: flex;width:100%;justify-content:space-between;padding: 10px 10px 0 10px;align-content: flex-start;}.magnet_item{flex-basis: calc(33.333333333333336% - 5px);background: #f2f2f2;margin-bottom: 10px;border-radius: 8px;transition: all 0.2s ease-in-out;}.magnet_item:hover{background: #b30070}.magnet_link_more{color:#555}.magnet_link{color:black}.magnet_link:hover{color:white}@media screen and (max-width: 600px) {.magnet_item {flex-basis: 100%;}}.magnet_link_context{display:flex;padding: 10px;font-size:16px;transition: all 0.2s ease-in-out;}.magnet_link_context:hover{padding: 10px 20px;}</style>
+    <style>.magnet_link_context{font-size: 1.15rem;} [data-theme='dark'] .magnet_item{background: #414141;} [data-theme='dark'] .magnet_link{color: white;}</style>
+            <script data-pjax>
+              if(document.getElementById('recent-posts') && location.pathname =='/'){
+                var parent = document.getElementById('recent-posts');
+                var child = '<div class="recent-post-item" style="height: auto;width: 100%"><div class="blog-slider swiper-container-fade swiper-container-horizontal" id="swiper_container"><div class="blog-slider__wrp swiper-wrapper" style="transition-duration: 0ms"><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms"><div class="blog-slider__img"><img src="https://origin.picgo.net/2026/12/05/cover358fbb3e90387943.md.webp" alt="https://origin.picgo.net/2026/12/05/cover358fbb3e90387943.md.webp"/></div><div class="blog-slider__content"><span class="blog-slider__code">2022-06-20</span><a class="blog-slider__title" href="article/20220620/">UNet3+：遥感影像分割</a><div class="blog-slider__text">博主精选   2.5w阅读</div><a class="blog-slider__button" href="article/20220620/">详情</a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms"><div class="blog-slider__img"><img src="https://origin.picgo.net/2026/12/05/coverb6abdfdfc951e131.md.webp" alt="https://origin.picgo.net/2026/12/05/coverb6abdfdfc951e131.md.webp"/></div><div class="blog-slider__content"><span class="blog-slider__code">2020-07-25</span><a class="blog-slider__title" href="article/20200725/">KMeans：基于经纬度的城市聚类</a><div class="blog-slider__text">文章推荐   1.7w阅读</div><a class="blog-slider__button" href="article/20200725/">详情</a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms"><div class="blog-slider__img"><img src="https://origin.picgo.net/2026/12/05/cover8b9ebaf87a2c94e5.md.webp" alt="https://origin.picgo.net/2026/12/05/cover8b9ebaf87a2c94e5.md.webp"/></div><div class="blog-slider__content"><span class="blog-slider__code">2021-08-12</span><a class="blog-slider__title" href="article/20210812/">PG：基于策略的强化学习方法</a><div class="blog-slider__text">你可能对这篇感兴趣</div><a class="blog-slider__button" href="article/20210812/">详情</a></div></div><div class="blog-slider__item swiper-slide" style="width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms"><div class="blog-slider__img"><img src="https://origin.picgo.net/2026/12/05/cover9ccd40d29458c038.md.webp" alt="https://origin.picgo.net/2026/12/05/cover9ccd40d29458c038.md.webp"/></div><div class="blog-slider__content"><span class="blog-slider__code">2021-05-31</span><a class="blog-slider__title" href="article/20210531/">ResNet：肺炎影像识别</a><div class="blog-slider__text">你可能在找这篇</div><a class="blog-slider__button" href="article/20210531/">详情</a></div></div></div><div class="blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets"></div></div></div>';
+                console.log('Kevin Tang：已挂载Hexo-Swiper');
+                parent.insertAdjacentHTML("afterbegin",child)
+              }
+            </script>
+            <script data-pjax src=/js/third-party/swiper.min.js></script>
+            <script data-pjax src=/js/third-party/swiper-index.js></script>
+            <style></style>
+        <!-- hexo injector body_end end --></body></html>

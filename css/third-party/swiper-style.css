@@ -3,23 +3,18 @@
   box-sizing: border-box;
 }
 
-
-
 .blog-slider {
   width: 100%;
   position: relative;
   border-radius: 12px 8px 8px 12px;
   margin: auto;
-  background: var(--global-bg)
- 
+  background: var(--global-bg);
   padding: 10px;
-
   transition: all .3s;
 }
 
 @media screen and (max-width: 768px) {
   .blog-slider {
-
     min-height: 350px;
     height: auto;
     margin-top: 110px;
@@ -167,11 +162,12 @@
   font-weight: 500;
 }
 .blog-slider__title {
-  font-size: 18px;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--font-color);
   margin-bottom: 15px;
-    -webkit-line-clamp: 1;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -179,6 +175,7 @@
 .blog-slider__text {
   color: var(--font-color);
   -webkit-line-clamp: 1;
+  line-clamp: 1;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
