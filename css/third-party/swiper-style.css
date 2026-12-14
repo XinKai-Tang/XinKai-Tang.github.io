@@ -162,7 +162,7 @@
   font-weight: 500;
 }
 .blog-slider__title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--font-color);
   margin-bottom: 15px;
@@ -263,5 +263,5 @@
 .blog-slider__button{display:none}
 @media screen and (max-width: 768px) {
 	.blog-slider__button{display:inline-flex}
-	.blog-slider__text{margin-bottom:40px}
+	.blog-slider__text{margin-bottom:30px}
 }
