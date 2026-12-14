@@ -2036,7 +2036,7 @@ figure.highlight pre .javascript .function {
 }
 .container pre,
 .container code {
-  font-size: var(--global-font-size);
+  font-size: 15px;
   font-family: consolas, Menlo, monospace, 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
   border-radius: 6px;
 }
@@ -2066,7 +2066,7 @@ figure.highlight pre .javascript .function {
 .container figure.highlight figcaption,
 .container figure.highlight .caption {
   padding: 6px 0 2px 14px;
-  font-size: var(--global-font-size);
+  font-size: 15px;
   line-height: 1em;
 }
 .container figure.highlight figcaption a,
@@ -2115,7 +2115,7 @@ figure.highlight pre .javascript .function {
   height: 2.15em;
   background: var(--hltools-bg);
   color: var(--hltools-color);
-  font-size: var(--global-font-size);
+  font-size: 15px;
   margin-right: auto;
 }
 .container .highlight-tools > * {
@@ -2269,7 +2269,7 @@ figure.highlight pre .javascript .function {
   width: 100%;
   background: var(--hlexpand-bg);
   text-align: center;
-  font-size: var(--global-font-size);
+  font-size: 15px;
   cursor: pointer;
 }
 .container .code-expand-btn i {
@@ -3124,7 +3124,7 @@ figure.highlight pre .javascript .function {
   }
 }
 .icat-author-content .column .map {
-  background: url("https://yife68.gitee.io/icat-pic/blog/4.webp") no-repeat center;
+  background: url("https://origin.picgo.net/2026/12/15/map2723b8cc2cbdda40.webp") no-repeat center;
   min-height: 160px;
   max-height: 400px;
   position: relative;
@@ -3481,7 +3481,7 @@ figure.highlight pre .javascript .function {
   transition: 2s ease-in-out;
 }
 .icat-author-content .game-yuanshen {
-  background: url("https://yife68.gitee.io/icat-pic/blog/7.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/15/game1df157939db10188.webp") no-repeat top;
   background-size: cover;
   min-height: 300px;
   overflow: hidden;
@@ -3500,7 +3500,7 @@ figure.highlight pre .javascript .function {
 }
 .icat-author-content .comic-content {
   width: 39%;
-  background: url("https://yife68.gitee.io/icat-pic/blog/8.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/15/comic3304b3ec8d3182f9.webp") no-repeat top;
   background-size: cover;
   min-height: 300px;
   overflow: hidden;
@@ -3523,7 +3523,7 @@ figure.highlight pre .javascript .function {
   color: var(--icat-white);
 }
 .icat-author-content .like-music {
-  background: url("https://yife68.gitee.io/icat-pic/blog/10.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/15/musicebc1ced45b120b3c.webp") no-repeat top;
   background-size: cover;
   min-height: 400px;
   color: var(--icat-white);
