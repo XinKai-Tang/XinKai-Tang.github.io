@@ -3150,8 +3150,8 @@ figure.highlight pre .javascript .function {
   -o-transition: 4s ease-in-out;
   -ms-transition: 4s ease-in-out;
   transition: 4s ease-in-out;
-  background-position-x: 0;
-  background-position-y: 20%;
+  background-position-x: 50%;
+  background-position-y: 30%;
 }
 .icat-author-content .column .map:hover .map-title {
   bottom: -100%;
