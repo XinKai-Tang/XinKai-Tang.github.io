@@ -3014,7 +3014,7 @@ figure.highlight pre .javascript .function {
 .icat-author-content .about-statistic {
   min-height: 380px;
   width: 39%;
-  background: url("https://origin.picgo.net/2026/12/15/statisticc6d1f72162bdbc1a.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/17/statistic52d133e75c35ee1e.webp") no-repeat top;
   background-size: cover;
   color: var(--icat-white);
   overflow: hidden;
@@ -3124,7 +3124,7 @@ figure.highlight pre .javascript .function {
   }
 }
 .icat-author-content .column .map {
-  background: url("https://origin.picgo.net/2026/12/15/mapf171d82bcfc0e343.webp") no-repeat center;
+  background: url("https://origin.picgo.net/2026/12/17/map1b59be8af01e5d86.webp") no-repeat center;
   min-height: 160px;
   max-height: 400px;
   position: relative;
@@ -3151,7 +3151,7 @@ figure.highlight pre .javascript .function {
   -ms-transition: 4s ease-in-out;
   transition: 4s ease-in-out;
   background-position-x: 0;
-  background-position-y: 22%;
+  background-position-y: 20%;
 }
 .icat-author-content .column .map:hover .map-title {
   bottom: -100%;
@@ -3481,7 +3481,7 @@ figure.highlight pre .javascript .function {
   transition: 2s ease-in-out;
 }
 .icat-author-content .game-yuanshen {
-  background: url("https://origin.picgo.net/2026/12/15/gamec95df6804ca1d848.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/17/gamec63a4ac083cfe786.webp") no-repeat top;
   background-size: cover;
   min-height: 300px;
   overflow: hidden;
@@ -3500,7 +3500,7 @@ figure.highlight pre .javascript .function {
 }
 .icat-author-content .comic-content {
   width: 39%;
-  background: url("https://origin.picgo.net/2026/12/15/comicdd528213082469ff.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/17/comice80e5ce529340bf5.webp") no-repeat top;
   background-size: cover;
   min-height: 300px;
   overflow: hidden;
@@ -3517,13 +3517,13 @@ figure.highlight pre .javascript .function {
   left: 0;
 }
 .icat-author-content .like-technology {
-  background: url("https://origin.picgo.net/2026/12/15/technology3d0d172aebbd4f53.webp") no-repeat;
+  background: url("https://origin.picgo.net/2026/12/17/technology9ea78ff21c6a6d8b.webp") no-repeat;
   background-size: cover;
   min-height: 230px;
   color: var(--icat-white);
 }
 .icat-author-content .like-music {
-  background: url("https://origin.picgo.net/2026/12/15/musicaef28ca6aa63f66c.webp") no-repeat top;
+  background: url("https://origin.picgo.net/2026/12/17/musice167c481be869da1.webp") no-repeat top;
   background-size: cover;
   min-height: 400px;
   color: var(--icat-white);
