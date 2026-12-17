@@ -3267,7 +3267,6 @@ figure.highlight pre .javascript .function {
 @media screen and (max-width: 768px) {
   .icat-author-content .personalities .image {
     width: 150px;
-    min-height: 180px;
     right: 20px;
   }
 }
