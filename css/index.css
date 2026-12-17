@@ -2458,11 +2458,11 @@ figure.highlight pre .javascript .function {
 }
 .icat-author-box {
   position: relative;
-  margin: 34px 0 62px;
+  margin: 0 0 62px;
 }
 @media screen and (max-width: 768px) {
   .icat-author-box {
-    margin: 34px 0 44px;
+    margin: 0 0 44px;
   }
 }
 .icat-author-box .icat-author-img {
