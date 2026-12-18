@@ -2479,13 +2479,6 @@ figure.highlight pre .javascript .function {
   height: 180px;
   border: 6px solid var(--icat-white);
 }
-.icat-author-box .icat-author-img:hover img {
-  -webkit-transform: scale(1.1);
-  -moz-transform: scale(1.1);
-  -o-transform: scale(1.1);
-  -ms-transform: scale(1.1);
-  transform: scale(1.1);
-}
 .image-dot {
   width: 40px;
   height: 40px;
