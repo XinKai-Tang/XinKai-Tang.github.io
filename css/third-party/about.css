@@ -3,7 +3,7 @@
 ***********************/
 
 :root {
-    --fa-width: 1rem;   /* 新增 */
+    --fa-width: 1em;  /* 新增 */
     --kt-white: #fff;
     --kt-white-op: rgba(255, 255, 255, 0.2);
     --kt-black: #000;
