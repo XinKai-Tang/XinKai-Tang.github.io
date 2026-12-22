@@ -270,13 +270,15 @@
         let str = val.replace(/(<\/span><\/p>)/g, '')
         return str
       })
+      console.log(title)
+      console.log(num)
 
       let statisticEl = document.getElementById('statistic')
       // 自定义不显示哪个或者显示哪个，如下为不显示 最近活跃访客 (i=0)
       let statistic = []
       for (let i = 0; i < num.length; i++) {
           if (!statisticEl) return
-          if (i == 0 ) continue;
+          if (i == 0) continue;
           statisticEl.innerHTML += '<div><span>' + title[i] + '</span><span id='+ title[i] + '>' + num[i] + '</span></div>'
           queueMicrotask(()=> {
             statistic.push(new CountUp(title[i], 0, num[i], 0, 2, {
