@@ -277,7 +277,8 @@
       for (let i = 0; i < num.length; i++) {
           if (!statisticEl) return;
           if (i == 0) continue;
-          statisticEl.innerHTML += '<div><span>' + title[i] + '</span><span id="'+ title[i] + '">' + num[i] + '</span></div>'
+          statisticEl.innerHTML += '<div><span>' + title[i] + '</span><span id='+ title[i] + '>' + num[i] + '</span></div>'
+          console.log(statisticEl.innerHTML);
           queueMicrotask(()=> {
             statistic.push(new CountUp(title[i], 0, num[i], 0, 2, {
                 useEasing: true,
