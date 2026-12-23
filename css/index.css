@@ -2873,7 +2873,7 @@ figure.highlight pre .javascript .function {
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  margin-right: 10px;
+  margin-right: 8px;
 }
 .kt-author-content .kt-author-content-item .skills-style-group .skills-list .skill-info .skill-icon img {
   width: 18px;
@@ -2882,7 +2882,7 @@ figure.highlight pre .javascript .function {
 }
 .kt-author-content .kt-author-content-item .skills-style-group .skills-list .etc {
   margin-right: 10px;
-  margin-top: 15px;
+  margin-top: 10px;
   font-weight: 900;
 }
 .kt-author-content .kt-author-content-item .skills-style-group .tags-group-all {
