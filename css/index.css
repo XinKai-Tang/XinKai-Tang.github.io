@@ -2842,8 +2842,8 @@ figure.highlight pre .javascript .function {
   -ms-flex-align: center;
   -webkit-align-items: center;
   align-items: center;
-  margin-right: 8px;
-  margin-top: 8px;
+  margin-right: 6px;
+  margin-top: 6px;
   background: var(--kt-background);
   border-radius: 40px;
   padding: 4px 12px 4px 5px;
@@ -2873,7 +2873,7 @@ figure.highlight pre .javascript .function {
   -ms-flex-pack: center;
   -webkit-justify-content: center;
   justify-content: center;
-  margin-right: 8px;
+  margin-right: 6px;
 }
 .kt-author-content .kt-author-content-item .skills-style-group .skills-list .skill-info .skill-icon img {
   width: 18px;
@@ -2881,8 +2881,8 @@ figure.highlight pre .javascript .function {
   margin: 0 auto !important;
 }
 .kt-author-content .kt-author-content-item .skills-style-group .skills-list .etc {
-  margin-right: 8px;
-  margin-top: 10px;
+  margin-right: 6px;
+  margin-top: 8px;
   font-weight: 900;
 }
 .kt-author-content .kt-author-content-item .skills-style-group .tags-group-all {
@@ -6715,15 +6715,15 @@ figure.highlight pre .javascript .function {
 }
 :root {
   --loading-bg: rgba(255,255,255,0.3);
-  --ocean-color: #58abf3;
-  --wave-top: #b8dcff;
+  --ocean-color: #4bf;
+  --wave-top: #bdf;
   --ocean-theme-filter: none;
   --wave-offset: 0s;
 }
 [data-theme='dark'] {
   --loading-bg: rgba(0,0,0,0.3);
-  --ocean-color: #061a29;
-  --wave-top: #0a3d62;
+  --ocean-color: #123;
+  --wave-top: #146;
   --ocean-theme-filter: brightness(0.8) saturate(0.8);
 }
 #loading-box {
