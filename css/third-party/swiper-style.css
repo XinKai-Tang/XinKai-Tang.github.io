@@ -89,10 +89,10 @@
   transition-delay: 1.7s;
 }
 .blog-slider__img {
-  width: 200px;
-  flex-shrink: 0;
+  width: 300px;
   height: 200px;
-  padding:10px;
+  flex-shrink: 0;
+  padding: 10px;
   border-radius: 5px;
   transform: translateX(0px);
   overflow: hidden;
@@ -134,8 +134,8 @@
   }
 }
 .blog-slider__content {
-  padding-right: 50px;
-  padding-left: 50px;
+  padding-right: 40px;
+  padding-left: 40px;
 }
 @media screen and (max-width: 768px) {
   .blog-slider__content {
