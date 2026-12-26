@@ -1,25 +1,25 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>基于Q表的两种强化学习方法 | 倾珞珈蓝</title><meta name="author" content="Kevin Tang"><meta name="copyright" content="Kevin Tang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="SARSA算法和Q-Learning算法是两种基于表格的经典强化学习方法，本文将对比探究这两种方法在解决悬崖行走（Cliff Walking）问题时的表现。">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Gym：强化学习智能体实验环境 | 倾珞珈蓝</title><meta name="author" content="Kevin Tang"><meta name="copyright" content="Kevin Tang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Gym是OpenAI推出的强化学习实验环境库，每个环境代表一类强化学习问题，用户通过设计和训练自己的智能体来求解这些环境。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="基于Q表的两种强化学习方法">
+<meta property="og:title" content="Gym：强化学习智能体实验环境">
 <meta property="og:url" content="https://xinkai-tang.github.io/posts/20210710/index.html">
 <meta property="og:site_name" content="倾珞珈蓝">
-<meta property="og:description" content="SARSA算法和Q-Learning算法是两种基于表格的经典强化学习方法，本文将对比探究这两种方法在解决悬崖行走（Cliff Walking）问题时的表现。">
+<meta property="og:description" content="Gym是OpenAI推出的强化学习实验环境库，每个环境代表一类强化学习问题，用户通过设计和训练自己的智能体来求解这些环境。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.md.webp">
+<meta property="og:image" content="https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.md.webp">
 <meta property="article:published_time" content="2021-07-09T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-26T14:59:19.245Z">
+<meta property="article:modified_time" content="2026-12-26T16:46:17.905Z">
 <meta property="article:author" content="Kevin Tang">
+<meta property="article:tag" content="python">
 <meta property="article:tag" content="强化学习">
-<meta property="article:tag" content="机器学习">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.md.webp"><script type="application/ld+json">{
+<meta name="twitter:image" content="https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.md.webp"><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "基于Q表的两种强化学习方法",
+  "headline": "Gym：强化学习智能体实验环境",
   "url": "https://xinkai-tang.github.io/posts/20210710/",
-  "image": "https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.md.webp",
+  "image": "https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.md.webp",
   "datePublished": "2021-07-09T16:00:00.000Z",
-  "dateModified": "2026-12-26T14:59:19.245Z",
+  "dateModified": "2026-12-26T16:46:17.905Z",
   "author": [
     {
       "@type": "Person",
@@ -225,7 +225,7 @@
   },
   autoDarkmode: true
 }</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '基于Q表的两种强化学习方法',
+  title: 'Gym：强化学习智能体实验环境',
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
@@ -269,100 +269,1080 @@
     btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
     btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
   }
-})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/404_friend.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-images"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-paper-plane"></i><span> 留言</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 更多</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/modification/"><i class="fa-fw fas fa-tools"></i><span> 魔改</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-id-card"></i><span> 关于</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">倾珞珈蓝</span></a><a class="nav-page-title" href="/"><span class="site-name">基于Q表的两种强化学习方法</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-images"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-paper-plane"></i><span> 留言</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 更多</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/modification/"><i class="fa-fw fas fa-tools"></i><span> 魔改</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-id-card"></i><span> 关于</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">基于Q表的两种强化学习方法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2021-07-09T16:00:00.000Z" title="发表于 2021-07-10 00:00:00">2021-07-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">强化学习笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2492</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>12 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/posts/20210710/#post-comment" itemprop="discussionUrl"><span class="valine-comment-count" data-xid="/posts/20210710/" itemprop="commentCount"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div><!--文章顶部波浪特效-开始--><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><!--文章顶部波浪特效-结束--></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><meta name="referrer" content="no-referrer"/>
+})()</script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/404_friend.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><div class="menus_items"><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-images"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-paper-plane"></i><span> 留言</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 更多</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/modification/"><i class="fa-fw fas fa-tools"></i><span> 魔改</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-id-card"></i><span> 关于</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">倾珞珈蓝</span></a><a class="nav-page-title" href="/"><span class="site-name">Gym：强化学习智能体实验环境</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-book"></i><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/shuoshuo/"><i class="fa-fw fas fa-images"></i><span> 说说</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-paper-plane"></i><span> 留言</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-list"></i><span> 更多</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/modification/"><i class="fa-fw fas fa-tools"></i><span> 魔改</span></a></li><li><a class="site-page child" href="/about/"><i class="fa-fw fas fa-id-card"></i><span> 关于</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Gym：强化学习智能体实验环境</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2021-07-09T16:00:00.000Z" title="发表于 2021-07-10 00:00:00">2021-07-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">强化学习笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">4345</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>17 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-commentcount"><i class="far fa-comments fa-fw post-meta-icon"></i><span class="post-meta-label">评论数:</span><a href="/posts/20210710/#post-comment" itemprop="discussionUrl"><span class="valine-comment-count" data-xid="/posts/20210710/" itemprop="commentCount"><i class="fa-solid fa-spinner fa-spin"></i></span></a></span></div></div></div><!--文章顶部波浪特效-开始--><section class="main-hero-waves-area waves-area"><svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto"><defs><path id="gentle-wave" d="M -160 44 c 30 0 58 -18 88 -18 s 58 18 88 18 s 58 -18 88 -18 s 58 18 88 18 v 44 h -352 Z"></path></defs><g class="parallax"><use href="#gentle-wave" x="48" y="0"></use><use href="#gentle-wave" x="48" y="3"></use><use href="#gentle-wave" x="48" y="5"></use><use href="#gentle-wave" x="48" y="7"></use></g></svg></section><!--文章顶部波浪特效-结束--></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><meta name="referrer" content="no-referrer"/>
 <h2 id="1-引言">1. 引言</h2>
-<h3 id="1-1-问题导入">1.1. 问题导入</h3>
-<p>Sarsa算法和Q-learning算法是两种基于表格的经典强化学习方法，本文将对比探究这两种方法在解决悬崖行走（Cliff Walking）问题时的表现。</p>
-<h3 id="1-2-环境介绍">1.2. 环境介绍</h3>
-<p>本次实验所用的训练环境为<code>gym</code>库的“悬崖行走”（<code>CliffWalking-v0</code>）环境。</p>
-<p><img src="https://origin.picgo.net/2026/11/22/Cliff-Walkinge559bac3867159b6.png" alt="Cliff Walking"></p>
-<p>如上图所示，该问题需要智能体从起点S点出发，到达终点G，同时避免掉进悬崖（cliff）。智能体每走一步就有<code>-1</code>分的惩罚，掉进悬崖会有<code>−100</code>分的惩罚，但游戏不会结束，智能体会回到出发点，然后游戏继续，直到智能体到达重点结束游戏。</p>
+<h3 id="1-1-Gym-库">1.1. Gym 库</h3>
+<p><strong>Gym</strong> 是 OpenAI 推出的强化学习实验环境库，每个环境代表一类强化学习问题，用户通过设计和训练自己的智能体来求解这些环境。OpenAI 已将 Gym 的维护权移交给 <strong>FARAMA 基金会</strong>，官方继任者是 <strong>Gymnasium</strong>。除导入名由 <code>gym</code> 变为 <code>gymnasium</code> 外，接口与用法基本一致，下文示例统一使用 <code>gymnasium</code>。</p>
+<p>环境通过统一接口 <code>gym.make(&quot;环境ID&quot;)</code> 创建，交互流程如下：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> gymnasium <span class="keyword">as</span> gym</span><br><span class="line"></span><br><span class="line">env = gym.make(<span class="string">&quot;CartPole-v1&quot;</span>)          <span class="comment"># 按环境 ID 创建环境</span></span><br><span class="line">obs, info = env.reset(seed=<span class="number">0</span>)          <span class="comment"># 重置环境，得到初始观测与附加信息</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1000</span>):</span><br><span class="line">    action = env.action_space.sample()  <span class="comment"># 从动作空间中采样一个动作</span></span><br><span class="line">    obs, reward, terminated, truncated, info = env.step(action)  <span class="comment"># 与环境交互一步</span></span><br><span class="line">    <span class="keyword">if</span> terminated <span class="keyword">or</span> truncated:         <span class="comment"># 回合结束则重置</span></span><br><span class="line">        obs, info = env.reset()</span><br><span class="line"></span><br><span class="line">env.close()</span><br></pre></td></tr></table></figure>
+<p>所有环境都暴露两个关键属性：<code>observation_space</code>（<strong>状态/观测空间</strong>）与 <code>action_space</code>（<strong>动作空间</strong>），用于描述观测和动作的维度、取值范围与类型。这也是后文逐项介绍的重点。</p>
+<h3 id="1-2-环境总览">1.2. 环境总览</h3>
+<p>Gym/Gymnasium 中的环境大致分为五类，本文逐一介绍其状态空间、动作空间、奖励机制、描述与目标。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>环境 ID</th>
+<th>状态空间</th>
+<th>动作空间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经典控制</td>
+<td>CartPole-v1</td>
+<td>Box(4) 连续</td>
+<td>Discrete(2) 离散</td>
+</tr>
+<tr>
+<td>经典控制</td>
+<td>MountainCar-v0</td>
+<td>Box(2) 连续</td>
+<td>Discrete(3) 离散</td>
+</tr>
+<tr>
+<td>经典控制</td>
+<td>Pendulum-v1</td>
+<td>Box(3) 连续</td>
+<td>Box(1) 连续</td>
+</tr>
+<tr>
+<td>经典控制</td>
+<td>Acrobot-v1</td>
+<td>Box(6) 连续</td>
+<td>Discrete(3) 离散</td>
+</tr>
+<tr>
+<td>Box2D</td>
+<td>LunarLander-v3</td>
+<td>Box(8) 连续</td>
+<td>Discrete(4) 离散</td>
+</tr>
+<tr>
+<td>Box2D</td>
+<td>BipedalWalker-v3</td>
+<td>Box(24) 连续</td>
+<td>Box(4) 连续</td>
+</tr>
+<tr>
+<td>Box2D</td>
+<td>CarRacing-v3</td>
+<td>Box(96,96,3) 图像</td>
+<td>Box(3) 连续</td>
+</tr>
+<tr>
+<td>Atari</td>
+<td>Breakout-v4</td>
+<td>Box(210,160,3) 图像</td>
+<td>Discrete(4) 离散</td>
+</tr>
+<tr>
+<td>Atari</td>
+<td>Pong-v4</td>
+<td>Box(210,160,3) 图像</td>
+<td>Discrete(6) 离散</td>
+</tr>
+<tr>
+<td>Atari</td>
+<td>SpaceInvaders-v4</td>
+<td>Box(210,160,3) 图像</td>
+<td>Discrete(6) 离散</td>
+</tr>
+<tr>
+<td>Atari</td>
+<td>MsPacman-v4</td>
+<td>Box(210,160,3) 图像</td>
+<td>Discrete(9) 离散</td>
+</tr>
+<tr>
+<td>Atari</td>
+<td>Seaquest-v4</td>
+<td>Box(210,160,3) 图像</td>
+<td>Discrete(18) 离散</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>Ant-v4</td>
+<td>Box(27) 连续</td>
+<td>Box(8) 连续</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>HalfCheetah-v4</td>
+<td>Box(17) 连续</td>
+<td>Box(6) 连续</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>Hopper-v4</td>
+<td>Box(11) 连续</td>
+<td>Box(3) 连续</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>Humanoid-v4</td>
+<td>Box(376) 连续</td>
+<td>Box(17) 连续</td>
+</tr>
+<tr>
+<td>MuJoCo</td>
+<td>Reacher-v4</td>
+<td>Box(11) 连续</td>
+<td>Box(2) 连续</td>
+</tr>
+<tr>
+<td>Toy Text</td>
+<td>FrozenLake-v1</td>
+<td>Discrete(16) 离散</td>
+<td>Discrete(4) 离散</td>
+</tr>
+<tr>
+<td>Toy Text</td>
+<td>Taxi-v4</td>
+<td>Discrete(500) 离散</td>
+<td>Discrete(6) 离散</td>
+</tr>
+<tr>
+<td>Toy Text</td>
+<td>Blackjack-v1</td>
+<td>Tuple 离散组合</td>
+<td>Discrete(2) 离散</td>
+</tr>
+</tbody>
+</table>
 <hr>
-<h2 id="2-SARSA算法">2. SARSA算法</h2>
-<h3 id="2-1-算法简介">2.1. 算法简介</h3>
+<h2 id="2-经典控制问题（Classic-Control）">2. 经典控制问题（Classic Control）</h2>
+<p>低维、连续或离散状态/动作空间的经典问题，非常适合算法验证和教学。</p>
+<h3 id="2-1-CartPole-v1（平衡杆小车）">2.1. CartPole-v1（平衡杆小车）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/4e72e7e_cart_pole.gif?responseContentDisposition=attachment%3B+filename%3D%22cart_pole.gif" alt="CartPole-v1"></p>
+<p><strong>描述</strong>：控制一辆在无摩擦轨道上移动的小车，使其上方通过铰链连接的杆子保持直立不倒。</p>
+<p><strong>目标</strong>：让杆子保持直立的时间尽可能长。</p>
+<p><strong>状态空间</strong>（连续，<code>Box(4)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>物理量</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>小车位置 x</td>
+<td>[-4.8, 4.8]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>小车速度 v</td>
+<td>(-∞, +∞)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>杆子角度 θ</td>
+<td>[-0.419, 0.419] rad（约 ±24°）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>杆子角速度 θ̇</td>
+<td>(-∞, +∞)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（离散，<code>Discrete(2)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>动作值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>向左推动小车</td>
+</tr>
+<tr>
+<td>1</td>
+<td>向右推动小车</td>
+</tr>
+</tbody>
+</table>
+<p><strong>奖励机制</strong>：每一步杆子没有倒下，就给予 <strong>+1</strong> 奖励。</p>
+<p><strong>终止条件</strong>：</p>
 <ul>
-<li>
-<p><code>SARSA</code>全称是<code>state-action-reward-state'-action'</code>，目的是学习特定的<code>state</code>下，特定<code>action</code>的价值Q，最终建立和优化一个Q表格，以<code>state</code>为行，<code>action</code>为列，根据与环境交互得到的<code>reward</code>来更新Q表格，更新公式为：<br>
-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>α</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha [R_{t+1} + \gamma Q(S_{t+1}, A_{t+1}) - Q(S_t, A_t)]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)]</span></span></span></span></p>
-</li>
-<li>
-<p>SARSA在训练中为了更好的探索环境，采用<code>ε-greedy</code>方式来训练，有一定概率随机选择动作输出。</p>
-</li>
+<li>杆子与竖直方向夹角超过 <strong>±12°</strong>；</li>
+<li>小车位置超出轨道边界，即 <strong>|x| &gt; 2.4</strong>；</li>
+<li>步数达到 <strong>500</strong>（对 v1 版本而言，这意味着最高累计奖励为 500）。</li>
 </ul>
-<h3 id="2-2-算法伪码">2.2. 算法伪码</h3>
-<p><img src="https://origin.picgo.net/2026/11/22/SARSA21b55b91e7ff746a.png" alt="SARSA"></p>
-<h3 id="2-3-算法实现">2.3. 算法实现</h3>
+<h3 id="2-2-MountainCar-v0（动力不足的爬坡小车）">2.2. MountainCar-v0（动力不足的爬坡小车）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/7e9c36f_mountain_car.gif?responseContentDisposition=attachment%3B+filename%3D%22mountain_car.gif" alt="MountainCar-v0"></p>
+<p><strong>描述</strong>：一辆动力不足的小车位于两座小山之间的谷底，无法直接加速爬上右侧山顶，必须通过来回摆动积累动量。<br>
+<strong>目标</strong>：以最少的步骤到达右侧山顶的标志旗处。</p>
+<p><strong>状态空间</strong>（连续，<code>Box(2)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>物理量</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>小车位置 x</td>
+<td>[-1.2, 0.6]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>小车速度 v</td>
+<td>[-0.07, 0.07]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（离散，<code>Discrete(3)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>动作值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>向左加速</td>
+</tr>
+<tr>
+<td>1</td>
+<td>不加速</td>
+</tr>
+<tr>
+<td>2</td>
+<td>向右加速</td>
+</tr>
+</tbody>
+</table>
+<p><strong>奖励机制</strong>：每一步只要没有到达目标，就给予 <strong>-1</strong> 奖励。</p>
+<p><strong>终止条件</strong>：小车到达目标位置（<strong>x ≥ 0.5</strong>）。</p>
+<p><strong>特点</strong>：这是一个典型的负奖励设计。智能体必须尽快到达目标，因为每一步都在“扣分”。它被迫学会“来回摆动”以积累动量，是延迟满足的经典例子。</p>
+<h3 id="2-3-Pendulum-v1（倒立摆）">2.3. Pendulum-v1（倒立摆）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/7512eb5_pendulum.gif?responseContentDisposition=attachment%3B+filename%3D%22pendulum.gif" alt="Pendulum-v1"></p>
+<p><strong>描述</strong>：一个无摩擦的钟摆，初始位置随机，需要对其施加扭矩。<br>
+<strong>目标</strong>：施加扭矩使钟摆保持直立，同时消耗的能量最少。</p>
+<p><strong>状态空间</strong>（连续，<code>Box(3)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>物理量</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>摆角余弦 cosθ</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>摆角正弦 sinθ</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>角速度 θ̇</td>
+<td>[-8, 8]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（连续，<code>Box(1)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>物理量</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>施加的扭矩 τ</td>
+<td>[-2, 2]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>奖励机制</strong>：奖励是一个联合公式，旨在平衡角度和扭矩（能量消耗）：</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><msup><mi>θ</mi><mn>2</mn></msup><mo>+</mo><mn>0.1</mn><mtext> </mtext><msup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>2</mn></msup><mo>+</mo><mn>0.001</mn><mtext> </mtext><msup><mi>τ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r = -(\theta^2 + 0.1\,\dot{\theta}^2 + 0.001\,\tau^2)
+</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0146em;vertical-align:-0.0833em;"></span><span class="mord">0.1</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9313em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.1141em;vertical-align:-0.25em;"></span><span class="mord">0.001</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
 <ul>
-<li><strong>(1) 前期准备</strong></li>
+<li>θ：摆角（0 度为顶端），越偏离顶端惩罚越大；</li>
+<li>θ̇：角速度，速度越快惩罚越大，鼓励稳定；</li>
+<li>τ：施加的扭矩，扭矩越大惩罚越大，鼓励节能。</li>
 </ul>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> gym</span><br><span class="line"></span><br><span class="line">TRAIN_EPOCHS = <span class="number">500</span>             <span class="comment"># 训练轮数</span></span><br><span class="line">LOG_GAP = <span class="number">50</span>                   <span class="comment"># 日志打印间隔</span></span><br><span class="line"></span><br><span class="line">LEARNING_RATE = <span class="number">0.1</span>            <span class="comment"># 学习率</span></span><br><span class="line">GAMMA = <span class="number">0.95</span>                   <span class="comment"># 奖励衰减因子</span></span><br><span class="line">EPSILON = <span class="number">0.1</span>                  <span class="comment"># 随机选取动作的概率</span></span><br><span class="line"></span><br><span class="line">MODEL_PATH = <span class="string">&quot;./sarsa.npy&quot;</span>     <span class="comment"># Q表格保存路径</span></span><br></pre></td></tr></table></figure>
+<p><strong>特点</strong>：这是一个连续负奖励。奖励始终为负，智能体的目标是最大化这个负值（即让它尽可能接近 0），是典型的多目标优化设计。</p>
+<h3 id="2-4-Acrobot-v1（双连杆摆）">2.4. Acrobot-v1（双连杆摆）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/bfa6512_acrobot.gif?responseContentDisposition=attachment%3B+filename%3D%22acrobot.gif" alt="Acrobot-v1"></p>
+<p><strong>描述</strong>：一个由两个连杆组成的系统，像一个倒立的双摆，仅能对下方的连杆施加扭矩。<br>
+<strong>目标</strong>：通过摆动下方的连杆，使系统末端的点达到指定高度。</p>
+<p><strong>状态空间</strong>（连续，<code>Box(6)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>物理量</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>连杆 1 角度余弦 cosθ₁</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>连杆 1 角度正弦 sinθ₁</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>连杆 2 角度余弦 cosθ₂</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>连杆 2 角度正弦 sinθ₂</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>连杆 1 角速度 θ̇₁</td>
+<td>[-4π, 4π]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>连杆 2 角速度 θ̇₂</td>
+<td>[-9π, 9π]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（离散，<code>Discrete(3)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>动作值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>对下方连杆施加 -1 扭矩</td>
+</tr>
+<tr>
+<td>1</td>
+<td>不施加扭矩</td>
+</tr>
+<tr>
+<td>2</td>
+<td>对下方连杆施加 +1 扭矩</td>
+</tr>
+</tbody>
+</table>
+<p><strong>奖励机制</strong>：每一步没有达到目标，就给予 <strong>-1</strong> 奖励。</p>
+<p><strong>终止条件</strong>：末端点的 y 坐标超过指定高度（<code>-cosθ₁ - cos(θ₁+θ₂) &gt; 1.0</code>）。</p>
+<p><strong>特点</strong>：与 MountainCar 类似，是稀疏的负奖励。智能体需要找到一种高效的摆动策略，以最少的步骤完成任务。</p>
+<h2 id="3-Box2D-物理引擎环境">3. Box2D 物理引擎环境</h2>
+<p>这些环境使用 Box2D 物理引擎构建，属于连续控制任务，比经典控制问题更复杂。</p>
+<h3 id="3-1-LunarLander-v3（登月舱着陆）">3.1. LunarLander-v3（登月舱着陆）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/60ef541_lunar_lander.gif?responseContentDisposition=attachment%3B+filename%3D%22lunar_lander.gif" alt="LunarLander"></p>
+<p><strong>描述</strong>：控制一个登月舱在月球表面平稳着陆。<br>
+<strong>目标</strong>：在着陆点平稳着陆，速度不能太快、角度要正。</p>
+<p><strong>状态空间</strong>（连续，<code>Box(8)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>物理量</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>水平位置 x</td>
+<td>[-2.5, 2.5]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>垂直位置 y</td>
+<td>[-2.5, 2.5]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>水平速度 vx</td>
+<td>[-10, 10]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>垂直速度 vy</td>
+<td>[-10, 10]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>舱体角度 θ</td>
+<td>[-2π, 2π]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>角速度 ω</td>
+<td>[-10, 10]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>左腿是否触地</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td>7</td>
+<td>右腿是否触地</td>
+<td>[0, 1]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（离散，<code>Discrete(4)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>动作值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>不点火</td>
+</tr>
+<tr>
+<td>1</td>
+<td>左侧引擎点火</td>
+</tr>
+<tr>
+<td>2</td>
+<td>主引擎点火</td>
+</tr>
+<tr>
+<td>3</td>
+<td>右侧引擎点火</td>
+</tr>
+</tbody>
+</table>
+<p><strong>奖励机制</strong>：这是一个非常精细的稠密塑形奖励，包含多个部分：</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>奖励</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在着陆坪中心平稳着陆（速度慢、角度正）</td>
+<td>约 +100 ~ +140</td>
+</tr>
+<tr>
+<td>以过快速度撞击地面（坠毁）</td>
+<td>-100</td>
+</tr>
+<tr>
+<td>离着陆坪中心越近</td>
+<td>越高</td>
+</tr>
+<tr>
+<td>主引擎点火消耗燃料</td>
+<td>约 -0.3 / 帧</td>
+</tr>
+<tr>
+<td>每帧存活（未坠毁或成功）</td>
+<td>小的正奖励</td>
+</tr>
+<tr>
+<td>每条腿接触到着陆坪</td>
+<td>约 +10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>特点</strong>：这是一个奖励塑形的典范，它清晰地分解了任务目标（平稳、居中、省燃料），引导智能体学习复杂的控制策略。</p>
+<h3 id="3-2-BipedalWalker-v3-BipedalWalkerHardcore-v3（双足机器人行走）">3.2. BipedalWalker-v3 / BipedalWalkerHardcore-v3（双足机器人行走）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/2a0c5dd_bipedal_walker.gif?responseContentDisposition=attachment%3B+filename%3D%22bipedal_walker.gif" alt="BipedalWalker"></p>
+<p><strong>描述</strong>：控制一个双足机器人向前行走。<br>
+<strong>目标</strong>：走得越远越好，同时消耗的能量越少越好。</p>
+<p><strong>状态空间</strong>（连续，<code>Box(24)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号范围</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ~ 13</td>
+<td>躯干角度/角速度，以及髋、膝关节的角度与角速度</td>
+</tr>
+<tr>
+<td>14 ~ 23</td>
+<td>激光雷达（LIDAR）测距数据（10 个方向）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（连续，<code>Box(4)</code>，取值 [-1, 1]）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>左腿髋关节扭矩</td>
+</tr>
+<tr>
+<td>1</td>
+<td>左腿膝关节扭矩</td>
+</tr>
+<tr>
+<td>2</td>
+<td>右腿髋关节扭矩</td>
+</tr>
+<tr>
+<td>3</td>
+<td>右腿膝关节扭矩</td>
+</tr>
+</tbody>
+</table>
+<p><strong>奖励机制</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前进奖励</td>
+<td>每向前移动一步，奖励等于向前移动的距离</td>
+</tr>
+<tr>
+<td>能量惩罚</td>
+<td>对每个关节施加的扭矩进行惩罚（<code>-0.001 · Στ²</code>），鼓励高效行走</td>
+</tr>
+<tr>
+<td>关节稳定性惩罚</td>
+<td>对关节角速度进行小惩罚，鼓励平滑运动</td>
+</tr>
+<tr>
+<td>终止惩罚</td>
+<td>机器人摔倒（躯干碰到地面）奖励 -100，回合结束</td>
+</tr>
+</tbody>
+</table>
+<p><strong>特点</strong>：这是一个典型的权衡型奖励。智能体需要在“走得更快”和“消耗更少能量 / 更稳定”之间做出权衡。Hardcore 版本额外增加了障碍物、陷阱等，难度极大。</p>
+<h3 id="3-3-CarRacing-v3（赛车）">3.3. CarRacing-v3（赛车）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/e884f52_car_racing.gif?responseContentDisposition=attachment%3B+filename%3D%22car_racing.gif" alt="CarRacing"></p>
+<p><strong>描述</strong>：一个顶视角的赛车游戏，需要控制一辆车在赛道上行驶。<br>
+<strong>目标</strong>：沿赛道行驶，尽可能快地完成圈程，并尽量待在赛道内。</p>
+<p><strong>状态空间</strong>（图像，<code>Box(96, 96, 3)</code>，<code>uint8</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>96 × 96 × 3</td>
+<td>自上而下的 RGB 画面（默认像素级观测）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>动作空间</strong>（连续，<code>Box(3)</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>含义</th>
+<th>取值范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>转向</td>
+<td>[-1, 1]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>油门</td>
+<td>[0, 1]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>刹车</td>
+<td>[0, 1]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-Atari-游戏环境">4. Atari 游戏环境</h2>
+<p>这些环境基于 Arcade Learning Environment（ALE）中的经典雅达利 2600 游戏，是测试智能体“从像素中学习”能力的基准。</p>
+<p><strong>共同特点</strong>：</p>
 <ul>
-<li><strong>(2) 构建智能体</strong></li>
+<li>观察空间：通常是原始的 RGB 图像（210 × 160 × 3，<code>uint8</code>），实践中常被预处理为灰度并下采样（如 84 × 84）；</li>
+<li>动作空间：离散，对应游戏手柄的操作（上、下、左、右、开火等），不同游戏动作数不同；</li>
+<li>奖励机制：奖励直接来自游戏的原始分数变化。</li>
 </ul>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">SarsaAgent</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, obs_dim, act_dim, learning_rate=<span class="number">0.01</span>,</span></span><br><span class="line"><span class="params">                 gamma=<span class="number">0.9</span>, epsilon=<span class="number">0.1</span></span>):</span><br><span class="line">        <span class="variable language_">self</span>.act_dim = act_dim      <span class="comment"># 动作维度，即可选动作数</span></span><br><span class="line">        <span class="variable language_">self</span>.lr = learning_rate     <span class="comment"># 学习率</span></span><br><span class="line">        <span class="variable language_">self</span>.gamma = gamma          <span class="comment"># reward衰减因子</span></span><br><span class="line">        <span class="variable language_">self</span>.epsilon = epsilon      <span class="comment"># 随机选取动作的概率</span></span><br><span class="line">        <span class="variable language_">self</span>.Q = np.zeros((obs_dim, act_dim))   <span class="comment"># Q表格</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 依据输入的状态，采样输出的动作值，包含探索</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">sample</span>(<span class="params">self, obs</span>):</span><br><span class="line">        <span class="keyword">if</span> np.random.uniform(<span class="number">0</span>, <span class="number">1</span>) &lt; <span class="variable language_">self</span>.epsilon:</span><br><span class="line">            <span class="keyword">return</span> np.random.choice(<span class="variable language_">self</span>.act_dim)   <span class="comment"># 随机探索选取动作</span></span><br><span class="line">        <span class="keyword">else</span>:  <span class="comment"># 根据table的Q值选动作</span></span><br><span class="line">            <span class="keyword">return</span> <span class="variable language_">self</span>.predict(obs)                <span class="comment"># 根据表格的Q值选动作</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 依据输入的观察值，预测输出的动作值</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">predict</span>(<span class="params">self, obs</span>):</span><br><span class="line">        Q_list = <span class="variable language_">self</span>.Q[obs, :]</span><br><span class="line">        maxQ = np.<span class="built_in">max</span>(Q_list)</span><br><span class="line">        act_list = np.where(Q_list == maxQ)[<span class="number">0</span>]  <span class="comment"># 找出最大Q值对应的动作</span></span><br><span class="line">        <span class="keyword">return</span> np.random.choice(act_list)       <span class="comment"># 随机选取一个动作</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 更新Q-Table的学习方法</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">learn</span>(<span class="params">self, obs, action, reward, next_obs, next_act, done</span>):</span><br><span class="line">        <span class="string">&#x27;&#x27;&#x27;【On-Policy】</span></span><br><span class="line"><span class="string">            obs：交互前的状态，即s[t]；</span></span><br><span class="line"><span class="string">            action：本次交互选择的动作，即a[t]；</span></span><br><span class="line"><span class="string">            reward：本次动作获得的奖励，即r；</span></span><br><span class="line"><span class="string">            next_obs：本次交互后的状态，即s[t+1]；</span></span><br><span class="line"><span class="string">            next_act：根据当前Q表格，针对next_obs会选择的动作，即a[t+1]；</span></span><br><span class="line"><span class="string">            done：episode是否结束；</span></span><br><span class="line"><span class="string">        &#x27;&#x27;&#x27;</span></span><br><span class="line">        current_Q = <span class="variable language_">self</span>.Q[obs, action]     <span class="comment"># 当前的Q值</span></span><br><span class="line">        <span class="keyword">if</span> done:    <span class="comment"># 如果没有下一个状态了，即当前episode已结束</span></span><br><span class="line">            target_Q = reward       <span class="comment"># 目标值就是本次动作的奖励值</span></span><br><span class="line">        <span class="keyword">else</span>:       <span class="comment"># 否则采用SARSA的公式获取目标值</span></span><br><span class="line">            target_Q = reward + <span class="variable language_">self</span>.gamma * <span class="variable language_">self</span>.Q[next_obs, next_act]</span><br><span class="line">        <span class="variable language_">self</span>.Q[obs, action] += <span class="variable language_">self</span>.lr * (target_Q - current_Q)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 保存Q表格的数据到文件</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">save</span>(<span class="params">self, path</span>):</span><br><span class="line">        np.save(path, <span class="variable language_">self</span>.Q)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;\033[1;32m Save data into file: `%s`. \033[0m&quot;</span> % path)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 从文件中读取数据到Q表格</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">restore</span>(<span class="params">self, path</span>):</span><br><span class="line">        <span class="variable language_">self</span>.Q = np.load(path)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;\033[1;33m Load data from file: `%s`. \033[0m&quot;</span> % path)</span><br></pre></td></tr></table></figure>
+<h3 id="4-1-Breakout-v4（打砖块）">4.1. Breakout-v4（打砖块）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/a88b49b_atari_breakout.png?responseContentDisposition=attachment%3B+filename%3D%22atari_breakout.png" alt="Breakout-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制底部挡板反弹小球，击碎上方整排砖块</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>RGB 图像 Box(210, 160, 3)</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(4)（不操作 / 开火及方向操作）</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>每打掉一块砖获得相应分数（上方砖块分值更高，约 +1 ~ +7）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-2-Pong-v4（乒乓球）">4.2. Pong-v4（乒乓球）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/8209f60_atari_pong.png?responseContentDisposition=attachment%3B+filename%3D%22atari_pong.png" alt="Pong-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制球拍与对手对打，最先达到目标分数者获胜</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>RGB 图像 Box(210, 160, 3)</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(6)（上下移动等操作）</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>赢一个球得 +1 分，输一个球得 -1 分</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-3-SpaceInvaders-v4（太空侵略者）">4.3. SpaceInvaders-v4（太空侵略者）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/cdab0fd_atari_spaceinvaders.png?responseContentDisposition=attachment%3B+filename%3D%22atari_spaceinvaders.png" alt="SpaceInvaders-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制激光炮击落不断逼近的外星人舰队</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>RGB 图像 Box(210, 160, 3)</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(6)（左右移动、开火等）</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>击毁一个外星人获得相应分数（越靠近的外星人分值越高）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-4-MsPacman-v4（吃豆人小姐）">4.4. MsPacman-v4（吃豆人小姐）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/ab3af94_atari_mspacman.png?responseContentDisposition=attachment%3B+filename%3D%22atari_mspacman.png" alt="MsPacman-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制吃豆人吃光迷宫中的豆子，同时躲避幽灵</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>RGB 图像 Box(210, 160, 3)</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(9)（四个方向及组合操作）</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>吃豆、吃能量豆、吃掉幽灵均获得分数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-5-Seaquest-v4（海底大战）">4.5. Seaquest-v4（海底大战）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/a80cf3c_atari_seaquest.png?responseContentDisposition=attachment%3B+filename%3D%22atari_seaquest.png" alt="Seaquest-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>驾驶潜艇在海底营救潜水员并攻击敌方舰艇</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>RGB 图像 Box(210, 160, 3)</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(18)（方向、开火、上浮等操作）</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>击毁敌舰、营救潜水员获得分数；氧气耗尽会受到惩罚</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-MuJoCo-物理引擎环境">5. MuJoCo 物理引擎环境</h2>
+<p>MuJoCo 是一个高性能物理模拟器，用于复杂的连续控制机器人任务。注意：MuJoCo 自 2021 年 10 月起已开源，这些环境通常包含在 Gymnasium 或相关机器人扩展中。它们的奖励一般由“任务奖励（前进/到达目标）”“存活奖励”与“控制代价”三部分构成。</p>
+<h3 id="5-1-Ant-v4（四足蚂蚁机器人）">5.1. Ant-v4（四足蚂蚁机器人）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/e42f35c_ant.gif?responseContentDisposition=attachment%3B+filename%3D%22ant.gif" alt="Ant-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制一个四足“蚂蚁”机器人前进</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>向前移动，同时减少能量消耗并保持稳定</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Box(27)：躯干位置/姿态、速度、角速度，及每条腿的关节角度与角速度</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Box(8)：8 个关节的扭矩，取值 [-1, 1]</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>前进速度奖励 - 控制代价（关节扭矩平方和加权）+ 存活奖励</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-2-HalfCheetah-v4（双足猎豹机器人）">5.2. HalfCheetah-v4（双足猎豹机器人）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/2e9f78e_half_cheetah.gif?responseContentDisposition=attachment%3B+filename%3D%22half_cheetah.gif" alt="HalfCheetah-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制一个双足“猎豹”机器人快速奔跑</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>尽可能快地向前奔跑，同时控制能量消耗</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Box(17)：躯干姿态与速度，及 6 个关节的角度与角速度</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Box(6)：6 个关节的扭矩</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>前进速度奖励 - 控制代价（对动作平方和加权）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-3-Hopper-v4（单足袋鼠机器人）">5.3. Hopper-v4（单足袋鼠机器人）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/c7b60f1_hopper.gif?responseContentDisposition=attachment%3B+filename%3D%22hopper.gif" alt="Hopper-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制一个单足“袋鼠”机器人向前跳跃</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>稳定地向前跳跃，保持机身直立</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Box(11)：躯干高度/角度、速度、角速度及 3 个关节的角度与角速度</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Box(3)：3 个关节的扭矩</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>前进速度奖励 + 存活奖励 - 控制代价</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-4-Humanoid-v4（仿人机器人）">5.4. Humanoid-v4（仿人机器人）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/79047cd_humanoid.gif?responseContentDisposition=attachment%3B+filename%3D%22humanoid.gif" alt="Humanoid-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>控制一个仿人机器人行走，非常复杂</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>保持直立并尽可能快地向前行走</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Box(376)：高维全身关节姿态、速度与接触信息</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Box(17)：17 个关节的扭矩，取值 [-0.4, 0.4]</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>前进速度奖励 + 存活奖励 - 控制代价 - 接触代价</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-5-Reacher-v4（机械臂触达）">5.5. Reacher-v4（机械臂触达）</h3>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/4fbf8d9_reacher.gif?responseContentDisposition=attachment%3B+filename%3D%22reacher.gif" alt="Reacher-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>一个两关节机械臂，需要让末端执行器触达目标点</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>使机械臂末端与随机生成的目标点重合</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Box(11)：关节角度/角速度、末端与目标的位置差、指尖坐标</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Box(2)：两个关节的扭矩</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>-(末端到目标的距离) - 控制代价（距离越近奖励越高）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-其他环境与扩展">6. 其他环境与扩展</h2>
+<h3 id="6-1-Toy-Text-环境">6.1. Toy Text 环境</h3>
+<p>非常简单的网格世界式环境，主要用于演示表格型方法（如 Q-Learning）。</p>
+<h4 id="6-1-1-FrozenLake-v1（冰湖）">6.1.1. FrozenLake-v1（冰湖）</h4>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/2c5f9aa_frozen_lake.gif?responseContentDisposition=attachment%3B+filename%3D%22frozen_lake.gif" alt="FrozenLake-v1"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>智能体需要穿越一个结冰的湖面到达目标，避免掉入冰窟</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Discrete(16)：4 × 4 网格中的 16 个格子</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(4)：上、下、左、右</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>到达目标格 +1，掉入冰窟 0，其余移动 0</td>
+</tr>
+</tbody>
+</table>
+<h4 id="6-1-2-Taxi-v4（出租车）">6.1.2. Taxi-v4（出租车）</h4>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/80d88c7_taxi.gif?responseContentDisposition=attachment%3B+filename%3D%22taxi.gif" alt="Taxi-v4"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>智能体（出租车）需要接上乘客并将其送到目的地</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Discrete(500)：25 个位置 × 5 种乘客状态 × 4 个目的地</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(6)：四个移动方向 + 接客 + 放客</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>成功送达 +20；非法接客/放客 -1；每移动一步 -1</td>
+</tr>
+</tbody>
+</table>
+<h4 id="6-1-3-Blackjack-v1（二十一点）">6.1.3. Blackjack-v1（二十一点）</h4>
+<p><img src="https://skillagent.bj.bcebos.com/sandbox_exports/20261226/8fbb790_blackjack.gif?responseContentDisposition=attachment%3B+filename%3D%22blackjack.gif" alt="Blackjack-v1"></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>描述</td>
+<td>二十一点扑克游戏，智能体扮演玩家与庄家对局</td>
+</tr>
+<tr>
+<td>状态空间</td>
+<td>Tuple(Discrete(32), Discrete(11), Discrete(2))：玩家点数、庄家明牌、是否有可用的 A</td>
+</tr>
+<tr>
+<td>动作空间</td>
+<td>Discrete(2)：要牌（hit）、停牌（stick）</td>
+</tr>
+<tr>
+<td>奖励机制</td>
+<td>赢 +1，平局 0，输 -1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-2-第三方扩展环境">6.2. 第三方扩展环境</h3>
+<p>Gym 的强大之处还在于其开放的接口，社区基于该接口创建了大量环境：</p>
+<table>
+<thead>
+<tr>
+<th>扩展库</th>
+<th>简介</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>procgen</td>
+<td>OpenAI 发布的程序化生成环境，用于测试智能体的泛化能力</td>
+</tr>
+<tr>
+<td>Minigrid</td>
+<td>简单的网格世界环境，包含部分可观测性与语言指令</td>
+</tr>
+<tr>
+<td>Safety Gym</td>
+<td>专注于安全强化学习的环境，包含成本（cost）约束</td>
+</tr>
+<tr>
+<td>PyBullet</td>
+<td>一个替代 MuJoCo 的免费开源物理引擎，也提供了许多机器人环境</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-本文小结">7. 本文小结</h2>
 <ul>
-<li><strong>(3) 训练与测试</strong></li>
+<li><strong>经典控制</strong>（CartPole、MountainCar、Pendulum、Acrobot）：状态/动作维度低，适合入门与算法验证，其中 MountainCar、Acrobot 是负奖励设计的代表。</li>
+<li><strong>Box2D</strong>（LunarLander、BipedalWalker、CarRacing）：连续控制，奖励塑形丰富，LunarLander 是奖励塑形的典范。</li>
+<li><strong>Atari</strong>（Breakout、Pong、SpaceInvaders、MsPacman、Seaquest）：从像素中学习，是强化学习通用性的经典基准。</li>
+<li><strong>MuJoCo</strong>（Ant、HalfCheetah、Hopper、Humanoid、Reacher）：高维连续控制机器人任务，其中 Humanoid 的状态维数高达 376。</li>
+<li><strong>Toy Text</strong>（FrozenLake、Taxi、Blackjack）：离散、小规模，适合演示 Q-Learning 等表格型方法。</li>
 </ul>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># run_episode()是agent在一个episode中训练学习的函数，</span></span><br><span class="line"><span class="comment"># 它使用agent.sample()与环境交互，使用agent.learn()训练Q表格</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">run_episode</span>(<span class="params">env, agent, render=<span class="literal">False</span></span>):</span><br><span class="line">    done, total_steps, total_reward = <span class="literal">False</span>, <span class="number">0</span>, <span class="number">0</span></span><br><span class="line">    obs = env.reset()           <span class="comment"># 重置环境，开始新的episode</span></span><br><span class="line">    action = agent.sample(obs)  <span class="comment"># 根据状态选择动作</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> <span class="keyword">not</span> done:</span><br><span class="line">        next_obs, reward, done, _ = env.step(action)    <span class="comment"># 与环境进行一个交互</span></span><br><span class="line">        next_act = agent.sample(next_obs)               <span class="comment"># 根据状态选取动作</span></span><br><span class="line">        agent.learn(obs, action, reward, next_obs, next_act, done)  <span class="comment"># 学习</span></span><br><span class="line"></span><br><span class="line">        obs, action = next_obs, next_act    <span class="comment"># 记录新的状态和动作</span></span><br><span class="line">        total_reward += reward</span><br><span class="line">        total_steps += <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> render:      <span class="comment"># 如果需要渲染一帧图形</span></span><br><span class="line">            env.render()</span><br><span class="line">    <span class="keyword">return</span> total_reward, total_steps</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># test_episode()是agent在一个episode中测试效果的函数，</span></span><br><span class="line"><span class="comment"># 需要评估agent能在一个episode中拿到多少奖励total_reward</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_episode</span>(<span class="params">env, agent, render=<span class="literal">False</span></span>):</span><br><span class="line">    agent.restore(MODEL_PATH)     <span class="comment"># 读取训练好的模型参数</span></span><br><span class="line">    done, total_reward = <span class="literal">False</span>, <span class="number">0</span></span><br><span class="line">    obs = env.reset()   <span class="comment"># 重置环境，开始新的episode</span></span><br><span class="line">    <span class="keyword">while</span> <span class="keyword">not</span> done:</span><br><span class="line">        action = agent.predict(obs)                     <span class="comment"># 根据状态预测动作</span></span><br><span class="line">        next_obs, reward, done, _ = env.step(action)    <span class="comment"># 与环境进行一个交互</span></span><br><span class="line">        total_reward += reward</span><br><span class="line">        obs = next_obs</span><br><span class="line">        <span class="keyword">if</span> render:      <span class="comment"># 如果需要渲染一帧图形</span></span><br><span class="line">            env.render()</span><br><span class="line">    <span class="keyword">return</span> total_reward</span><br></pre></td></tr></table></figure>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">env = gym.make(<span class="string">&quot;CliffWalking-v0&quot;</span>)   <span class="comment"># 创建悬崖环境</span></span><br><span class="line"></span><br><span class="line">agent = SarsaAgent(</span><br><span class="line">    env.observation_space.n,        <span class="comment"># 状态的数量</span></span><br><span class="line">    env.action_space.n,             <span class="comment"># 动作的种类数</span></span><br><span class="line">    learning_rate=LEARNING_RATE,    <span class="comment"># 学习率</span></span><br><span class="line">    gamma=GAMMA,                    <span class="comment"># 奖励衰减因子</span></span><br><span class="line">    epsilon=EPSILON,                <span class="comment"># 随机选取动作的概率</span></span><br><span class="line">)   <span class="comment"># 创建SARSA智能体</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> ep <span class="keyword">in</span> <span class="built_in">range</span>(TRAIN_EPOCHS + <span class="number">1</span>):</span><br><span class="line">    ep_reward, ep_steps = run_episode(env, agent, <span class="literal">False</span>)</span><br><span class="line">    <span class="keyword">if</span> ep % LOG_GAP == <span class="number">0</span>:   <span class="comment"># 定期输出一次分数</span></span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;Episode: %3d; Steps: %3d; Reward: %.1f&quot;</span> %</span><br><span class="line">                (ep, ep_steps, ep_reward))</span><br><span class="line"></span><br><span class="line">agent.save(MODEL_PATH)   <span class="comment"># 保存模型参数（Q表格）</span></span><br><span class="line">test_reward = test_episode(env, agent, <span class="literal">False</span>)  <span class="comment"># 测试模型</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;【Eval】\t Reward: %.1f&quot;</span> % test_reward)</span><br></pre></td></tr></table></figure>
-<p>实验结果如下（Reward值越大，说明学习效果越好）：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Episode:   0; Steps: 857; Reward: -2144.0</span><br><span class="line">Episode:  50; Steps:  33; Reward: -33.0</span><br><span class="line">Episode: 100; Steps:  30; Reward: -129.0</span><br><span class="line">Episode: 150; Steps:  44; Reward: -44.0</span><br><span class="line">Episode: 200; Steps:  15; Reward: -15.0</span><br><span class="line">Episode: 250; Steps:  19; Reward: -118.0</span><br><span class="line">Episode: 300; Steps:  26; Reward: -125.0</span><br><span class="line">Episode: 350; Steps:  19; Reward: -19.0</span><br><span class="line">Episode: 400; Steps:  17; Reward: -17.0</span><br><span class="line">Episode: 450; Steps:  22; Reward: -22.0</span><br><span class="line">Episode: 500; Steps:  19; Reward: -19.0</span><br><span class="line"></span><br><span class="line">【Eval】 	 Reward: -15.0</span><br></pre></td></tr></table></figure>
-<hr>
-<h2 id="3-Q-learning算法">3. Q-learning算法</h2>
-<h3 id="3-1-算法简介">3.1. 算法简介</h3>
-<ul>
-<li>
-<p><code>Q-learning</code>也是采用Q表格的方式存储Q值（状态动作价值），决策部分与SARSA是一样的，采用ε-greedy方式增加探索。</p>
-</li>
-<li>
-<p><code>Q-learning</code>跟<code>SARSA</code>不一样的地方是更新Q表格的方式。</p>
-</li>
-</ul>
-<blockquote>
-<ul>
-<li>SARSA是on-policy的更新方式，先做出动作再更新。</li>
-<li>Q-learning是off-policy的更新方式，更新learn()时无需获取下一步实际做出的动作next_action，并假设下一步动作是取最大Q值的动作。</li>
-</ul>
-</blockquote>
-<ul>
-<li>Q-learning的更新公式为：<br>
-<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>←</mo><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi>α</mi><mo stretchy="false">[</mo><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>a</mi></msub><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>Q</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>A</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha [R_{t+1} + \gamma \max_a Q(S_{t+1}, a) - Q(S_t, A_t)]</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">max</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)]</span></span></span></span></li>
-</ul>
-<h3 id="3-2-算法伪码">3.2. 算法伪码</h3>
-<p><img src="https://origin.picgo.net/2026/11/22/Q-Learninga6fc524190bcc03a.png" alt="Q Learning"></p>
-<h3 id="3-3-算法实现">3.3. 算法实现</h3>
-<ul>
-<li><strong>(1) 前期准备</strong></li>
-</ul>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> gym</span><br><span class="line"></span><br><span class="line">TRAIN_EPOCHS = <span class="number">500</span>               <span class="comment"># 训练轮数</span></span><br><span class="line">LOG_GAP = <span class="number">50</span>                     <span class="comment"># 日志打印间隔</span></span><br><span class="line"></span><br><span class="line">LEARNING_RATE = <span class="number">0.1</span>              <span class="comment"># 学习率</span></span><br><span class="line">GAMMA = <span class="number">0.95</span>                     <span class="comment"># 奖励衰减因子</span></span><br><span class="line">EPSILON = <span class="number">0.1</span>                    <span class="comment"># 随机选取动作的概率</span></span><br><span class="line"></span><br><span class="line">MODEL_PATH = <span class="string">&quot;./q_learning.npy&quot;</span>  <span class="comment"># Q表格保存路径</span></span><br></pre></td></tr></table></figure>
-<ul>
-<li><strong>(2) 构建智能体</strong></li>
-</ul>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">QLearningAgent</span>(<span class="title class_ inherited__">object</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, obs_dim, act_dim, learning_rate=<span class="number">0.01</span>,</span></span><br><span class="line"><span class="params">                 gamma=<span class="number">0.9</span>, epsilon=<span class="number">0.1</span></span>):</span><br><span class="line">        <span class="variable language_">self</span>.act_dim = act_dim      <span class="comment"># 动作维度，即可选动作数</span></span><br><span class="line">        <span class="variable language_">self</span>.lr = learning_rate     <span class="comment"># 学习率</span></span><br><span class="line">        <span class="variable language_">self</span>.gamma = gamma          <span class="comment"># 奖励衰减因子</span></span><br><span class="line">        <span class="variable language_">self</span>.epsilon = epsilon      <span class="comment"># 随机选取动作的概率</span></span><br><span class="line">        <span class="variable language_">self</span>.Q = np.zeros((obs_dim, act_dim))   <span class="comment"># Q表格</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 依据输入的状态，采样输出的动作值，包含探索</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">sample</span>(<span class="params">self, obs</span>):</span><br><span class="line">        <span class="keyword">if</span> np.random.uniform(<span class="number">0</span>, <span class="number">1</span>) &lt; <span class="variable language_">self</span>.epsilon:</span><br><span class="line">            <span class="keyword">return</span> np.random.choice(<span class="variable language_">self</span>.act_dim)   <span class="comment"># 随机探索选取动作</span></span><br><span class="line">        <span class="keyword">else</span>:  <span class="comment"># 根据table的Q值选动作</span></span><br><span class="line">            <span class="keyword">return</span> <span class="variable language_">self</span>.predict(obs)                <span class="comment"># 根据表格的Q值选动作</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 依据输入的观察值，预测输出的动作值</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">predict</span>(<span class="params">self, obs</span>):</span><br><span class="line">        Q_list = <span class="variable language_">self</span>.Q[obs, :]</span><br><span class="line">        maxQ = np.<span class="built_in">max</span>(Q_list)</span><br><span class="line">        act_list = np.where(Q_list == maxQ)[<span class="number">0</span>]  <span class="comment"># 找出最大Q值对应的动作</span></span><br><span class="line">        <span class="keyword">return</span> np.random.choice(act_list)       <span class="comment"># 随机选取一个动作</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 更新Q-Table的学习方法</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">learn</span>(<span class="params">self, obs, action, reward, next_obs, done</span>):</span><br><span class="line">        <span class="string">&#x27;&#x27;&#x27;【Off-Policy】</span></span><br><span class="line"><span class="string">            obs：交互前的状态，即s[t]；</span></span><br><span class="line"><span class="string">            action：本次交互选择的动作，即a[t]；</span></span><br><span class="line"><span class="string">            reward：本次动作获得的奖励，即r；</span></span><br><span class="line"><span class="string">            next_obs：本次交互后的状态，即s[t+1]；</span></span><br><span class="line"><span class="string">            done：episode是否结束；</span></span><br><span class="line"><span class="string">        &#x27;&#x27;&#x27;</span></span><br><span class="line">        cur_Q = <span class="variable language_">self</span>.Q[obs, action]</span><br><span class="line">        <span class="keyword">if</span> done:</span><br><span class="line">            target_Q = reward</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            target_Q = reward + <span class="variable language_">self</span>.gamma * np.<span class="built_in">max</span>(<span class="variable language_">self</span>.Q[next_obs, :])</span><br><span class="line">        <span class="variable language_">self</span>.Q[obs, action] += <span class="variable language_">self</span>.lr * (target_Q - cur_Q)    <span class="comment"># 更新表格</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 保存Q表格的数据到文件</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">save</span>(<span class="params">self, path</span>):</span><br><span class="line">        np.save(path, <span class="variable language_">self</span>.Q)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;\033[1;32m Save data into file: `%s`. \033[0m&quot;</span> % path)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 从文件中读取数据到Q表格</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">restore</span>(<span class="params">self, path</span>):</span><br><span class="line">        <span class="variable language_">self</span>.Q = np.load(path)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;\033[1;33m Load data from file: `%s`. \033[0m&quot;</span> % path)</span><br></pre></td></tr></table></figure>
-<ul>
-<li><strong>(3) 训练与测试</strong></li>
-</ul>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># run_episode()是agent在一个episode中训练学习的函数，</span></span><br><span class="line"><span class="comment"># 它使用agent.sample()与环境交互，使用agent.learn()训练Q表格</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">run_episode</span>(<span class="params">env, agent, render=<span class="literal">False</span></span>):</span><br><span class="line">    done, total_steps, total_reward = <span class="literal">False</span>, <span class="number">0</span>, <span class="number">0</span></span><br><span class="line">    obs = env.reset()   <span class="comment"># 重开一局，重置环境</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> <span class="keyword">not</span> done:</span><br><span class="line">        action = agent.sample(obs)                      <span class="comment"># 根据状态选择动作</span></span><br><span class="line">        next_obs, reward, done, _ = env.step(action)    <span class="comment"># 与环境进行一次交互</span></span><br><span class="line">        agent.learn(obs, action, reward, next_obs, done)    <span class="comment"># 学习</span></span><br><span class="line"></span><br><span class="line">        obs = next_obs              <span class="comment"># 记录新的状态</span></span><br><span class="line">        total_reward += reward</span><br><span class="line">        total_steps += <span class="number">1</span></span><br><span class="line">        <span class="keyword">if</span> render:      <span class="comment"># 如果需要渲染一帧图形</span></span><br><span class="line">            env.render()</span><br><span class="line">    <span class="keyword">return</span> total_reward, total_steps</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># test_episode()是agent在一个episode中测试效果的函数，</span></span><br><span class="line"><span class="comment"># 需要评估agent能在一个episode中拿到多少奖励total_reward</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">test_episode</span>(<span class="params">env, agent, render=<span class="literal">False</span></span>):</span><br><span class="line">    agent.restore(MODEL_PATH)     <span class="comment"># 读取训练好的模型参数</span></span><br><span class="line">    done, total_reward = <span class="literal">False</span>, <span class="number">0</span></span><br><span class="line">    obs = env.reset()   <span class="comment"># 重开一局，重置环境</span></span><br><span class="line">    <span class="keyword">while</span> <span class="keyword">not</span> done:</span><br><span class="line">        action = agent.predict(obs)                     <span class="comment"># 根据状态选取动作</span></span><br><span class="line">        next_obs, reward, done, _ = env.step(action)    <span class="comment"># 与环境进行一次交互</span></span><br><span class="line">        total_reward += reward</span><br><span class="line">        obs = next_obs              <span class="comment"># 记录新的状态</span></span><br><span class="line">        <span class="keyword">if</span> render:</span><br><span class="line">            env.render()</span><br><span class="line">    <span class="keyword">return</span> total_reward</span><br></pre></td></tr></table></figure>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">env = gym.make(<span class="string">&quot;CliffWalking-v0&quot;</span>)   <span class="comment"># 创建悬崖环境</span></span><br><span class="line"></span><br><span class="line">agent = QLearningAgent(</span><br><span class="line">    env.observation_space.n,        <span class="comment"># 状态维度</span></span><br><span class="line">    env.action_space.n,             <span class="comment"># 动作维度</span></span><br><span class="line">    learning_rate=LEARNING_RATE,    <span class="comment"># 学习率</span></span><br><span class="line">    gamma=GAMMA,                    <span class="comment"># 奖励衰减因子</span></span><br><span class="line">    epsilon=EPSILON,                <span class="comment"># 随机选取动作的概率</span></span><br><span class="line">)   <span class="comment"># 创建Q-learning智能体</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> ep <span class="keyword">in</span> <span class="built_in">range</span>(TRAIN_EPOCHS + <span class="number">1</span>):</span><br><span class="line">    ep_reward, ep_steps = run_episode(env, agent, <span class="literal">False</span>)</span><br><span class="line">    <span class="keyword">if</span> ep % LOG_GAP == <span class="number">0</span>:   <span class="comment"># 定期输出一次分数</span></span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;Episode: %3d; Steps: %3d; Reward: %.1f&quot;</span> %</span><br><span class="line">                (ep, ep_steps, ep_reward))</span><br><span class="line"></span><br><span class="line">agent.save(MODEL_PATH)    <span class="comment"># 保存模型参数（Q表格）</span></span><br><span class="line">test_reward = test_episode(env, agent, <span class="literal">False</span>)  <span class="comment"># 测试模型</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;【Eval】\t Reward: %.1f&quot;</span> % test_reward)</span><br></pre></td></tr></table></figure>
-<p>实验结果如下（Reward值越大，说明学习效果越好）：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Episode:   0; Steps: 519; Reward: -1608.0</span><br><span class="line">Episode:  50; Steps:  20; Reward: -20.0</span><br><span class="line">Episode: 100; Steps:  21; Reward: -21.0</span><br><span class="line">Episode: 150; Steps:  47; Reward: -146.0</span><br><span class="line">Episode: 200; Steps:  18; Reward: -18.0</span><br><span class="line">Episode: 250; Steps:  30; Reward: -228.0</span><br><span class="line">Episode: 300; Steps:  20; Reward: -20.0</span><br><span class="line">Episode: 350; Steps:  13; Reward: -13.0</span><br><span class="line">Episode: 400; Steps:  17; Reward: -17.0</span><br><span class="line">Episode: 450; Steps:  14; Reward: -14.0</span><br><span class="line">Episode: 500; Steps:  50; Reward: -248.0</span><br><span class="line">   </span><br><span class="line">【Eval】 	 Reward: -13.0</span><br></pre></td></tr></table></figure>
-<h2 id="4-实验结论">4. 实验结论</h2>
-<p>在解决悬崖行走问题的过程中，我们发现：</p>
-<ul>
-<li>Q-learning对环境的探索比较激进胆大，更倾向于最优路线</li>
-<li>SARSA对环境的探索就比较谨慎胆小，更倾向于安全路线</li>
-</ul>
-<p><img src="https://origin.picgo.net/2026/11/22/Comparison8f5074720b39773d.png" alt="Comparison"></p>
 <hr>
 <blockquote>
 <h2 id="写在最后">写在最后</h2>
 <ul>
 <li>如果您发现项目存在问题，或者如果您有更好的建议，欢迎在下方评论区中留言讨论~</li>
-<li>这是本项目的链接：<a target="_blank" rel="noopener" href="https://aistudio.baidu.com/aistudio/projectdetail/2250312?shared=1">实验项目 - AI Studio</a>，点击<code>fork</code>可直接在AI Studio运行~</li>
 <li>这是我的个人主页：<a target="_blank" rel="noopener" href="https://aistudio.baidu.com/aistudio/personalcenter/thirdview/118633">个人主页 - AI Studio</a>，来AI Studio互粉吧，等你哦~</li>
 </ul>
 </blockquote>
-</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://xinkai-tang.github.io">Kevin Tang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://xinkai-tang.github.io/posts/20210710/">https://xinkai-tang.github.io/posts/20210710/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://xinkai-tang.github.io" target="_blank">倾珞珈蓝</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">机器学习</a><a class="post-meta__tags" href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">强化学习</a></div><div class="post-share"><div class="social-share" data-image="https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.md.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/20210728/" title="Gym：强化学习智能体实验环境"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.md.webp" onerror="onerror=null;src='/img/404.png'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Gym：强化学习智能体实验环境</div></div><div class="info-2"><div class="info-item-1">Gym是OpenAI推出的强化学习实验环境库，每个环境代表一类强化学习问题，用户通过设计和训练自己的智能体来求解这些环境。</div></div></div></a><a class="pagination-related" href="/posts/20210625/" title="强化学习相关理论基础"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover7c172005b347386e.md.webp" onerror="onerror=null;src='/img/404.png'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">强化学习相关理论基础</div></div><div class="info-2"><div class="info-item-1">强化学习是机器学习比较火热的一个研究分支，它通过不断的试错探索，吸取经验和教训，持续不断的优化策略，以便从环境中拿到更好的反馈，不断提升模型的正确决策的能力。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/20210625/" title="强化学习相关理论基础"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover7c172005b347386e.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-06-25</div><div class="info-item-2">强化学习相关理论基础</div></div><div class="info-2"><div class="info-item-1">强化学习是机器学习比较火热的一个研究分支，它通过不断的试错探索，吸取经验和教训，持续不断的优化策略，以便从环境中拿到更好的反馈，不断提升模型的正确决策的能力。</div></div></div></a><a class="pagination-related" href="/posts/20200703/" title="线性回归：商品销量预测"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover84b13db4615426f6.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-07-03</div><div class="info-item-2">线性回归：商品销量预测</div></div><div class="info-2"><div class="info-item-1">回归是用一条曲线去拟合指定点集分布的过程。如果拟合曲线是一条直线，则称为线性回归。请用线性回归模型根据以往在每件商品的广告费用和实际销量，预测未来商品的销量。</div></div></div></a><a class="pagination-related" href="/posts/20210812/" title="DQN：基于价值的强化学习方法"><img class="cover" src="https://origin.picgo.net/2026/12/26/covered0487d839fd61fe.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-08-12</div><div class="info-item-2">DQN：基于价值的强化学习方法</div></div><div class="info-2"><div class="info-item-1">深度强化学习是将深度学习和强化学习相结合起来的方法，本文将使用深度强化学习DQN算法训练智能体解决小车上山（Mountain Car）问题。</div></div></div></a><a class="pagination-related" href="/posts/20210827/" title="PG：基于策略的强化学习方法"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover2d996cdb45689f03.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-08-27</div><div class="info-item-2">PG：基于策略的强化学习方法</div></div><div class="info-2"><div class="info-item-1">从零玩转策略梯度（Policy Gradient，PG）算法：用PARL+PaddlePaddle在Atari经典游戏环境Pong中训练一个会打乒乓球的智能体。</div></div></div></a><a class="pagination-related" href="/posts/20210728/" title="Gym：强化学习智能体实验环境"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-07-28</div><div class="info-item-2">Gym：强化学习智能体实验环境</div></div><div class="info-2"><div class="info-item-1">Gym是OpenAI推出的强化学习实验环境库，每个环境代表一类强化学习问题，用户通过设计和训练自己的智能体来求解这些环境。</div></div></div></a><a class="pagination-related" href="/posts/20200718/" title="决策树：个人信贷风险预测"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover27ffdd29db32b9fa.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-07-18</div><div class="info-item-2">决策树：个人信贷风险预测</div></div><div class="info-2"><div class="info-item-1">请利用以往的信贷数据利用决策树构建一个风险控制模型，使其在后续的借贷业务中，能够提前识别出信贷风险，供投资者选择是否投资此项贷款。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div><div class="comment-switch"><span class="first-comment">Valine</span><span id="switch-btn"></span><span class="second-comment">Twikoo</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/404_friend.gif'" alt="avatar"/></div><div class="author-info-name">Kevin Tang</div><div class="author-info-description">心在哪里，风景就在哪里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" href="mailto:txk985@gmail.com"><i class="fas fa-envelope"></i><span>Email Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/XinKai-Tang" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="https://ieeexplore.ieee.org/author/339681880173762" target="_blank" title="IEEE Xplore"><i class="fab fa-google"></i></a><a class="social-icon" href="https://aistudio.baidu.com/personalcenter/thirdview/118633" target="_blank" title="Baidu AI Studio"><i class="fas fa-paw"></i></a><a class="social-icon" href="https://blog.csdn.net/TXK_Kevin?type=blog" target="_blank" title="CSDN Blog"><i class="fab fa-contao"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来访！如果您有更好的想法，可在留言板中留言，或点击右下方与我聊天~</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%BC%95%E8%A8%80"><span class="toc-text">1. 引言</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E9%97%AE%E9%A2%98%E5%AF%BC%E5%85%A5"><span class="toc-text">1.1. 问题导入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E7%8E%AF%E5%A2%83%E4%BB%8B%E7%BB%8D"><span class="toc-text">1.2. 环境介绍</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-SARSA%E7%AE%97%E6%B3%95"><span class="toc-text">2. SARSA算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E7%AE%97%E6%B3%95%E7%AE%80%E4%BB%8B"><span class="toc-text">2.1. 算法简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E7%AE%97%E6%B3%95%E4%BC%AA%E7%A0%81"><span class="toc-text">2.2. 算法伪码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0"><span class="toc-text">2.3. 算法实现</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Q-learning%E7%AE%97%E6%B3%95"><span class="toc-text">3. Q-learning算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E7%AE%97%E6%B3%95%E7%AE%80%E4%BB%8B"><span class="toc-text">3.1. 算法简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E7%AE%97%E6%B3%95%E4%BC%AA%E7%A0%81"><span class="toc-text">3.2. 算法伪码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E7%AE%97%E6%B3%95%E5%AE%9E%E7%8E%B0"><span class="toc-text">3.3. 算法实现</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%AE%9E%E9%AA%8C%E7%BB%93%E8%AE%BA"><span class="toc-text">4. 实验结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-text">写在最后</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/20251212/" title="油猴：知网论文PDF批量下载"><img src="https://origin.picgo.net/2026/12/26/cover67cdcd2bf7d75b12.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="油猴：知网论文PDF批量下载"/></a><div class="content"><a class="title" href="/posts/20251212/" title="油猴：知网论文PDF批量下载">油猴：知网论文PDF批量下载</a><time datetime="2025-12-11T16:00:00.000Z" title="发表于 2025-12-12 00:00:00">2025-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20221220/" title="SimpleElastix：图像配准工具"><img src="https://origin.picgo.net/2026/12/26/cover34020633e043c822.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="SimpleElastix：图像配准工具"/></a><div class="content"><a class="title" href="/posts/20221220/" title="SimpleElastix：图像配准工具">SimpleElastix：图像配准工具</a><time datetime="2022-12-19T16:00:00.000Z" title="发表于 2022-12-20 00:00:00">2022-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20220620/" title="UNet3+：遥感影像分割"><img src="https://origin.picgo.net/2026/12/26/covereb1ddcb4bfc3913d.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="UNet3+：遥感影像分割"/></a><div class="content"><a class="title" href="/posts/20220620/" title="UNet3+：遥感影像分割">UNet3+：遥感影像分割</a><time datetime="2022-06-19T16:00:00.000Z" title="发表于 2022-06-20 00:00:00">2022-06-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20210827/" title="PG：基于策略的强化学习方法"><img src="https://origin.picgo.net/2026/12/26/cover2d996cdb45689f03.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="PG：基于策略的强化学习方法"/></a><div class="content"><a class="title" href="/posts/20210827/" title="PG：基于策略的强化学习方法">PG：基于策略的强化学习方法</a><time datetime="2021-08-26T16:00:00.000Z" title="发表于 2021-08-27 00:00:00">2021-08-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20210812/" title="DQN：基于价值的强化学习方法"><img src="https://origin.picgo.net/2026/12/26/covered0487d839fd61fe.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="DQN：基于价值的强化学习方法"/></a><div class="content"><a class="title" href="/posts/20210812/" title="DQN：基于价值的强化学习方法">DQN：基于价值的强化学习方法</a><time datetime="2021-08-11T16:00:00.000Z" title="发表于 2021-08-12 00:00:00">2021-08-12</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By Kevin Tang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="chat-btn" type="button" title="聊天" style="display:none"><i class="fas fa-message"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.15/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(async () => {
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://xinkai-tang.github.io">Kevin Tang</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://xinkai-tang.github.io/posts/20210710/">https://xinkai-tang.github.io/posts/20210710/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://xinkai-tang.github.io" target="_blank">倾珞珈蓝</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/python/">python</a><a class="post-meta__tags" href="/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/">强化学习</a></div><div class="post-share"><div class="social-share" data-image="https://origin.picgo.net/2026/12/26/cover66b556511eea61aa.md.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdnjs.cloudflare.com/ajax/libs/butterfly-extsrc/1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/posts/20210728/" title="基于Q表的两种强化学习方法"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.md.webp" onerror="onerror=null;src='/img/404.png'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">基于Q表的两种强化学习方法</div></div><div class="info-2"><div class="info-item-1">SARSA算法和Q-Learning算法是两种基于表格的经典强化学习方法，本文将对比探究这两种方法在解决悬崖行走（Cliff Walking）问题时的表现。</div></div></div></a><a class="pagination-related" href="/posts/20210625/" title="强化学习相关理论基础"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover7c172005b347386e.md.webp" onerror="onerror=null;src='/img/404.png'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">强化学习相关理论基础</div></div><div class="info-2"><div class="info-item-1">强化学习是机器学习比较火热的一个研究分支，它通过不断的试错探索，吸取经验和教训，持续不断的优化策略，以便从环境中拿到更好的反馈，不断提升模型的正确决策的能力。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/20200423/" title="PyECharts：新冠疫情可视化分析"><img class="cover" src="https://origin.picgo.net/2026/12/26/coverb9e1cb89e8b7ecfb.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-04-23</div><div class="info-item-2">PyECharts：新冠疫情可视化分析</div></div><div class="info-2"><div class="info-item-1">数据可视化，是一种利用计算机图形学和图像处理技术，将数据转换成图像在屏幕上显示出来，再进行交互处理的理论、方法和技术。本次实践基于丁香园公开的统计数据，实现新冠疫情数据可视化。</div></div></div></a><a class="pagination-related" href="/posts/20210625/" title="强化学习相关理论基础"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover7c172005b347386e.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-06-25</div><div class="info-item-2">强化学习相关理论基础</div></div><div class="info-2"><div class="info-item-1">强化学习是机器学习比较火热的一个研究分支，它通过不断的试错探索，吸取经验和教训，持续不断的优化策略，以便从环境中拿到更好的反馈，不断提升模型的正确决策的能力。</div></div></div></a><a class="pagination-related" href="/posts/20210812/" title="DQN：基于价值的强化学习方法"><img class="cover" src="https://origin.picgo.net/2026/12/26/covered0487d839fd61fe.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-08-12</div><div class="info-item-2">DQN：基于价值的强化学习方法</div></div><div class="info-2"><div class="info-item-1">深度强化学习是将深度学习和强化学习相结合起来的方法，本文将使用深度强化学习DQN算法训练智能体解决小车上山（Mountain Car）问题。</div></div></div></a><a class="pagination-related" href="/posts/20210827/" title="PG：基于策略的强化学习方法"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover2d996cdb45689f03.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-08-27</div><div class="info-item-2">PG：基于策略的强化学习方法</div></div><div class="info-2"><div class="info-item-1">从零玩转策略梯度（Policy Gradient，PG）算法：用PARL+PaddlePaddle在Atari经典游戏环境Pong中训练一个会打乒乓球的智能体。</div></div></div></a><a class="pagination-related" href="/posts/20210728/" title="基于Q表的两种强化学习方法"><img class="cover" src="https://origin.picgo.net/2026/12/26/cover020f47c0775f83d0.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2021-07-28</div><div class="info-item-2">基于Q表的两种强化学习方法</div></div><div class="info-2"><div class="info-item-1">SARSA算法和Q-Learning算法是两种基于表格的经典强化学习方法，本文将对比探究这两种方法在解决悬崖行走（Cliff Walking）问题时的表现。</div></div></div></a><a class="pagination-related" href="/posts/20200209/" title="Python实现常用的内部排序算法"><img class="cover" src="https://origin.picgo.net/2026/12/26/coverb56ecdc03e4f7dc8.md.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2020-02-09</div><div class="info-item-2">Python实现常用的内部排序算法</div></div><div class="info-2"><div class="info-item-1">本文使用Python语言编程实现多种内部排序算法，如直接插入排序、折半插入排序、希尔排序、直接选择排序、快速排序、冒泡排序、归并排序、堆排序、基数排序、计数排序以及桶排序等。</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div><div class="comment-switch"><span class="first-comment">Valine</span><span id="switch-btn"></span><span class="second-comment">Twikoo</span></div></div><div class="comment-wrap"><div><div class="vcomment" id="vcomment"></div></div><div><div id="twikoo-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/404_friend.gif'" alt="avatar"/></div><div class="author-info-name">Kevin Tang</div><div class="author-info-description">心在哪里，风景就在哪里</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" href="mailto:txk985@gmail.com"><i class="fas fa-envelope"></i><span>Email Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/XinKai-Tang" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="https://ieeexplore.ieee.org/author/339681880173762" target="_blank" title="IEEE Xplore"><i class="fab fa-google"></i></a><a class="social-icon" href="https://aistudio.baidu.com/personalcenter/thirdview/118633" target="_blank" title="Baidu AI Studio"><i class="fas fa-paw"></i></a><a class="social-icon" href="https://blog.csdn.net/TXK_Kevin?type=blog" target="_blank" title="CSDN Blog"><i class="fab fa-contao"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来访！如果您有更好的想法，可在留言板中留言，或点击右下方与我聊天~</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%BC%95%E8%A8%80"><span class="toc-text">1. 引言</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-Gym-%E5%BA%93"><span class="toc-text">1.1. Gym 库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E7%8E%AF%E5%A2%83%E6%80%BB%E8%A7%88"><span class="toc-text">1.2. 环境总览</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E7%BB%8F%E5%85%B8%E6%8E%A7%E5%88%B6%E9%97%AE%E9%A2%98%EF%BC%88Classic-Control%EF%BC%89"><span class="toc-text">2. 经典控制问题（Classic Control）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-CartPole-v1%EF%BC%88%E5%B9%B3%E8%A1%A1%E6%9D%86%E5%B0%8F%E8%BD%A6%EF%BC%89"><span class="toc-text">2.1. CartPole-v1（平衡杆小车）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-MountainCar-v0%EF%BC%88%E5%8A%A8%E5%8A%9B%E4%B8%8D%E8%B6%B3%E7%9A%84%E7%88%AC%E5%9D%A1%E5%B0%8F%E8%BD%A6%EF%BC%89"><span class="toc-text">2.2. MountainCar-v0（动力不足的爬坡小车）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-Pendulum-v1%EF%BC%88%E5%80%92%E7%AB%8B%E6%91%86%EF%BC%89"><span class="toc-text">2.3. Pendulum-v1（倒立摆）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-Acrobot-v1%EF%BC%88%E5%8F%8C%E8%BF%9E%E6%9D%86%E6%91%86%EF%BC%89"><span class="toc-text">2.4. Acrobot-v1（双连杆摆）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Box2D-%E7%89%A9%E7%90%86%E5%BC%95%E6%93%8E%E7%8E%AF%E5%A2%83"><span class="toc-text">3. Box2D 物理引擎环境</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-LunarLander-v3%EF%BC%88%E7%99%BB%E6%9C%88%E8%88%B1%E7%9D%80%E9%99%86%EF%BC%89"><span class="toc-text">3.1. LunarLander-v3（登月舱着陆）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-BipedalWalker-v3-BipedalWalkerHardcore-v3%EF%BC%88%E5%8F%8C%E8%B6%B3%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%A1%8C%E8%B5%B0%EF%BC%89"><span class="toc-text">3.2. BipedalWalker-v3 &#x2F; BipedalWalkerHardcore-v3（双足机器人行走）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-CarRacing-v3%EF%BC%88%E8%B5%9B%E8%BD%A6%EF%BC%89"><span class="toc-text">3.3. CarRacing-v3（赛车）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Atari-%E6%B8%B8%E6%88%8F%E7%8E%AF%E5%A2%83"><span class="toc-text">4. Atari 游戏环境</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-Breakout-v4%EF%BC%88%E6%89%93%E7%A0%96%E5%9D%97%EF%BC%89"><span class="toc-text">4.1. Breakout-v4（打砖块）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-Pong-v4%EF%BC%88%E4%B9%92%E4%B9%93%E7%90%83%EF%BC%89"><span class="toc-text">4.2. Pong-v4（乒乓球）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-SpaceInvaders-v4%EF%BC%88%E5%A4%AA%E7%A9%BA%E4%BE%B5%E7%95%A5%E8%80%85%EF%BC%89"><span class="toc-text">4.3. SpaceInvaders-v4（太空侵略者）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-MsPacman-v4%EF%BC%88%E5%90%83%E8%B1%86%E4%BA%BA%E5%B0%8F%E5%A7%90%EF%BC%89"><span class="toc-text">4.4. MsPacman-v4（吃豆人小姐）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-Seaquest-v4%EF%BC%88%E6%B5%B7%E5%BA%95%E5%A4%A7%E6%88%98%EF%BC%89"><span class="toc-text">4.5. Seaquest-v4（海底大战）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-MuJoCo-%E7%89%A9%E7%90%86%E5%BC%95%E6%93%8E%E7%8E%AF%E5%A2%83"><span class="toc-text">5. MuJoCo 物理引擎环境</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-Ant-v4%EF%BC%88%E5%9B%9B%E8%B6%B3%E8%9A%82%E8%9A%81%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%89"><span class="toc-text">5.1. Ant-v4（四足蚂蚁机器人）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-HalfCheetah-v4%EF%BC%88%E5%8F%8C%E8%B6%B3%E7%8C%8E%E8%B1%B9%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%89"><span class="toc-text">5.2. HalfCheetah-v4（双足猎豹机器人）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-Hopper-v4%EF%BC%88%E5%8D%95%E8%B6%B3%E8%A2%8B%E9%BC%A0%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%89"><span class="toc-text">5.3. Hopper-v4（单足袋鼠机器人）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-4-Humanoid-v4%EF%BC%88%E4%BB%BF%E4%BA%BA%E6%9C%BA%E5%99%A8%E4%BA%BA%EF%BC%89"><span class="toc-text">5.4. Humanoid-v4（仿人机器人）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-Reacher-v4%EF%BC%88%E6%9C%BA%E6%A2%B0%E8%87%82%E8%A7%A6%E8%BE%BE%EF%BC%89"><span class="toc-text">5.5. Reacher-v4（机械臂触达）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%85%B6%E4%BB%96%E7%8E%AF%E5%A2%83%E4%B8%8E%E6%89%A9%E5%B1%95"><span class="toc-text">6. 其他环境与扩展</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-Toy-Text-%E7%8E%AF%E5%A2%83"><span class="toc-text">6.1. Toy Text 环境</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#6-1-1-FrozenLake-v1%EF%BC%88%E5%86%B0%E6%B9%96%EF%BC%89"><span class="toc-text">6.1.1. FrozenLake-v1（冰湖）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-1-2-Taxi-v4%EF%BC%88%E5%87%BA%E7%A7%9F%E8%BD%A6%EF%BC%89"><span class="toc-text">6.1.2. Taxi-v4（出租车）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-1-3-Blackjack-v1%EF%BC%88%E4%BA%8C%E5%8D%81%E4%B8%80%E7%82%B9%EF%BC%89"><span class="toc-text">6.1.3. Blackjack-v1（二十一点）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E7%AC%AC%E4%B8%89%E6%96%B9%E6%89%A9%E5%B1%95%E7%8E%AF%E5%A2%83"><span class="toc-text">6.2. 第三方扩展环境</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E6%9C%AC%E6%96%87%E5%B0%8F%E7%BB%93"><span class="toc-text">7. 本文小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-text">写在最后</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/20251212/" title="油猴：知网论文PDF批量下载"><img src="https://origin.picgo.net/2026/12/26/cover67cdcd2bf7d75b12.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="油猴：知网论文PDF批量下载"/></a><div class="content"><a class="title" href="/posts/20251212/" title="油猴：知网论文PDF批量下载">油猴：知网论文PDF批量下载</a><time datetime="2025-12-11T16:00:00.000Z" title="发表于 2025-12-12 00:00:00">2025-12-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20221220/" title="SimpleElastix：图像配准工具"><img src="https://origin.picgo.net/2026/12/26/cover34020633e043c822.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="SimpleElastix：图像配准工具"/></a><div class="content"><a class="title" href="/posts/20221220/" title="SimpleElastix：图像配准工具">SimpleElastix：图像配准工具</a><time datetime="2022-12-19T16:00:00.000Z" title="发表于 2022-12-20 00:00:00">2022-12-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20220620/" title="UNet3+：遥感影像分割"><img src="https://origin.picgo.net/2026/12/26/covereb1ddcb4bfc3913d.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="UNet3+：遥感影像分割"/></a><div class="content"><a class="title" href="/posts/20220620/" title="UNet3+：遥感影像分割">UNet3+：遥感影像分割</a><time datetime="2022-06-19T16:00:00.000Z" title="发表于 2022-06-20 00:00:00">2022-06-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20210827/" title="PG：基于策略的强化学习方法"><img src="https://origin.picgo.net/2026/12/26/cover2d996cdb45689f03.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="PG：基于策略的强化学习方法"/></a><div class="content"><a class="title" href="/posts/20210827/" title="PG：基于策略的强化学习方法">PG：基于策略的强化学习方法</a><time datetime="2021-08-26T16:00:00.000Z" title="发表于 2021-08-27 00:00:00">2021-08-27</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/20210812/" title="DQN：基于价值的强化学习方法"><img src="https://origin.picgo.net/2026/12/26/covered0487d839fd61fe.md.webp" onerror="this.onerror=null;this.src='/img/404.png'" alt="DQN：基于价值的强化学习方法"/></a><div class="content"><a class="title" href="/posts/20210812/" title="DQN：基于价值的强化学习方法">DQN：基于价值的强化学习方法</a><time datetime="2021-08-11T16:00:00.000Z" title="发表于 2021-08-12 00:00:00">2021-08-12</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2020 - 2026 By Kevin Tang</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.2</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="chat-btn" type="button" title="聊天" style="display:none"><i class="fas fa-message"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.15/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"><script>(async () => {
   const showKatex = () => {
     document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
   }
